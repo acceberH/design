@@ -4,10 +4,16 @@ import { isValidSiteSession } from "./lib/siteAccess";
 const ACCESS_PATH = "/access";
 const ACCESS_API_PATH = "/api/site-access";
 const PREVIEW_PATH = "/preview";
+const ABOUT_PATH = "/about";
 
 export async function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
-  if (pathname === ACCESS_PATH || pathname === ACCESS_API_PATH || pathname === PREVIEW_PATH) {
+  if (
+    pathname === ACCESS_PATH ||
+    pathname === ACCESS_API_PATH ||
+    pathname === PREVIEW_PATH ||
+    pathname === ABOUT_PATH
+  ) {
     return NextResponse.next();
   }
 
