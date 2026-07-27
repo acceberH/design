@@ -14,11 +14,12 @@ export async function POST(request: NextRequest) {
   const formData = await request.formData();
   const password = formData.get("password");
   const next = formData.get("next");
+  const preview = formData.get("preview") === "1";
   const destination = typeof next === "string" && next.startsWith("/") && !next.startsWith("//") ? next : "/";
   const configuredPassword = process.env.SITE_PASSWORD;
 
   if (!configuredPassword || typeof password !== "string" || !passwordsMatch(password, configuredPassword)) {
-    const loginUrl = new URL("/access", request.url);
+    const loginUrl = new URL(preview ? "/" : "/access", request.url);
     loginUrl.searchParams.set("error", "1");
     loginUrl.searchParams.set("next", destination);
     return NextResponse.redirect(loginUrl, 303);

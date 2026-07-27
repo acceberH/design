@@ -1,6 +1,10 @@
-import Link from "next/link";
+type PublicPreviewPageProps = {
+  searchParams: Promise<{ error?: string }>;
+};
 
-export default function PublicPreviewPage() {
+export default async function PublicPreviewPage({ searchParams }: PublicPreviewPageProps) {
+  const { error } = await searchParams;
+
   return (
     <main className="min-h-screen overflow-hidden bg-[#f4f7f8] px-4 pb-16 pt-32 text-[#1a1a2e] sm:px-6 sm:pt-40">
       <section className="mx-auto max-w-[1000px] text-center">
@@ -25,9 +29,24 @@ export default function PublicPreviewPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-black/45">Private case studies</p>
             <h2 className="mt-4 text-3xl font-semibold tracking-[-0.02em]">View the work behind the outcomes.</h2>
             <p className="mt-3 text-sm leading-6 text-black/60">Enter the shared password to access the full portfolio.</p>
-            <Link className="mt-7 inline-flex w-full items-center justify-center bg-[#1d1b19] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#393532] focus:outline-none focus:ring-2 focus:ring-[#1d1b19] focus:ring-offset-2" href="/access?next=/">
-              Unlock case studies
-            </Link>
+            <form action="/api/site-access" method="post" className="mt-7 space-y-3 text-left">
+              <input name="next" type="hidden" value="/" />
+              <input name="preview" type="hidden" value="1" />
+              <label className="sr-only" htmlFor="portfolio-password">Password</label>
+              <input
+                autoComplete="current-password"
+                className="w-full border border-black/20 bg-white px-4 py-3 text-center text-base text-[#1d1b19] outline-none transition placeholder:text-black/35 focus:border-[#1d1b19] focus:ring-2 focus:ring-[#1d1b19]/20"
+                id="portfolio-password"
+                name="password"
+                placeholder="Enter password"
+                required
+                type="password"
+              />
+              {error === "1" ? <p className="text-center text-sm text-[#9d1919]" role="alert">That password is not correct. Try again.</p> : null}
+              <button className="inline-flex w-full items-center justify-center bg-[#1d1b19] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#393532] focus:outline-none focus:ring-2 focus:ring-[#1d1b19] focus:ring-offset-2" type="submit">
+                Unlock case studies
+              </button>
+            </form>
             <p className="mt-3 text-xs text-black/45">Hint: the password is on the resume.</p>
           </div>
         </div>

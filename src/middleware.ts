@@ -22,7 +22,7 @@ export async function middleware(request: NextRequest) {
   if (pathname === "/") {
     const previewUrl = request.nextUrl.clone();
     previewUrl.pathname = PREVIEW_PATH;
-    previewUrl.search = "";
+    previewUrl.search = search;
     return NextResponse.rewrite(previewUrl);
   }
 
