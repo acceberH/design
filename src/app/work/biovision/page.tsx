@@ -159,7 +159,7 @@ export default function BioVisionCaseStudy() {
                 <span><strong>Duration:</strong> 6 Months</span>
                 <span><strong>Sponsor:</strong> AWS · Washington Department of Wildlife</span>
                 <span><strong>Team:</strong> Steven Liang · Sherry Wang</span>
-                <a href="https://main.d1wmo5l9t2cby7.amplifyapp.com/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-gray-600 hover:text-gray-900 transition-colors">
+                <a href="https://dfw-beaver-id.vercel.app/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-gray-600 hover:text-gray-900 transition-colors">
                   <strong>Live Site</strong>
                   <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
                 </a>
