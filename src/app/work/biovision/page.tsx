@@ -204,7 +204,7 @@ export default function BioVisionCaseStudy() {
                     {[
                       { stat: "0→1",                                         desc: "Full platform from scratch" },
                       { stat: <>↓<CountUp target={90} suffix="%" /></>,       desc: "Manual review time" },
-                      { stat: <>↓<CountUp target={20} suffix="%" /></>,       desc: "Correction rate" },
+                      { stat: <>↓<CountUp target={20} suffix="%" /></>,       desc: "Manual corrections needed" },
                     ].map((item, i) => (
                       <div key={i} className={`pr-8 ${i > 0 ? "pl-8 border-l border-gray-200" : ""}`}>
                         <p className="text-[42px] font-medium text-gray-900 leading-none mb-2">{item.stat}</p>
@@ -478,7 +478,7 @@ export default function BioVisionCaseStudy() {
                     <FadeIn delay={0.05}>
                       <div>
                         <h5 className={`${T.label} text-green-400 mt-4 mb-2`}>Impact</h5>
-                        <p className="text-[13px] text-gray-500 leading-relaxed">Detection accuracy improved from 92% to 97% following the introduction of the dual-agent pipeline. Manual correction rate dropped from 40% to 20%.</p>
+                        <p className="text-[13px] text-gray-500 leading-relaxed">Detection accuracy improved from 92% to 97% following the introduction of the dual-agent pipeline. The share of results needing manual correction fell from 40% to 20%.</p>
                       </div>
                     </FadeIn>
                   </div>
