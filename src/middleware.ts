@@ -14,6 +14,12 @@ const ABOUT_PHOTO_PATHS = new Set([
 
 export async function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
+
+  // Local development should always render the real portfolio, including its motion.
+  if (process.env.NODE_ENV === "development") {
+    return NextResponse.next();
+  }
+
   if (
     pathname === ACCESS_PATH ||
     pathname === ACCESS_API_PATH ||

@@ -788,7 +788,7 @@ export default function Aispire() {
 
           {/* Copyright */}
           <div className="text-center text-gray-600 text-sm">
-            © 2024 Rebecca Huang. All rights reserved.
+            © 2026 Rebecca Huang. All rights reserved.
           </div>
         </div>
       </footer>

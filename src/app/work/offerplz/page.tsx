@@ -2,154 +2,90 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { scopedHref } from "@/lib/routeScope";
 
+const NAV_SECTIONS = [
+  ["tldr", "TL;DR"], ["context", "Context"], ["goals", "Goals"], ["approach", "Design Process"], ["reflect", "Reflection"],
+] as const;
+
+const T = {
+  h1: "text-[48px] font-medium leading-tight tracking-tight",
+  h2: "text-[28px] font-medium leading-snug tracking-tight",
+  h3: "text-[20px] font-medium leading-snug",
+  label: "text-[11px] font-medium uppercase tracking-[0.1em]",
+} as const;
+
 export default function Offerplz() {
   const pathname = usePathname();
+  const [activeSection, setActiveSection] = useState("");
 
   useEffect(() => {
-    // Smooth scrolling for navigation links
-    const navLinks = document.querySelectorAll('.nav-link');
-    const handleNavClick = function(this: HTMLElement, e: Event) {
-      e.preventDefault();
-      const targetId = this.getAttribute('data-section');
-      const targetSection = targetId ? document.getElementById(targetId) : null;
-      if (targetSection) {
-        targetSection.scrollIntoView({ behavior: 'smooth' });
-      }
+    const updateActiveNav = () => {
+      let current = "";
+      NAV_SECTIONS.forEach(([id]) => {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top <= 160) current = id;
+      });
+      setActiveSection(current);
     };
 
-    navLinks.forEach(link => {
-      link.addEventListener('click', handleNavClick);
-    });
-
-    // Active navigation highlighting
-    const navLinksArray = Array.from(navLinks);
-    const sections = navLinksArray
-      .map(link => (link as HTMLElement).getAttribute('data-section'))
-      .filter((id): id is string => Boolean(id))
-      .map(id => document.getElementById(id))
-      .filter((section): section is HTMLElement => Boolean(section));
-
-    const observerOptions = { threshold: 0.3, rootMargin: '-20% 0px -35% 0px' };
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const currentId = entry.target.getAttribute('id');
-          navLinksArray.forEach(link => {
-            const linkElement = link as HTMLElement;
-            if (linkElement.getAttribute('data-section') === currentId) {
-              linkElement.classList.add('bg-gray-200', 'text-gray-900');
-              linkElement.classList.remove('text-secondary');
-            } else {
-              linkElement.classList.remove('bg-gray-200', 'text-gray-900');
-              linkElement.classList.add('text-secondary');
-            }
-          });
-        }
-      });
-    }, observerOptions);
-
-    sections.forEach(section => observer.observe(section));
-
-    // Scroll-triggered animations
-    const observerOptions2 = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
-    const observer2 = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const targetElement = entry.target as HTMLElement;
-          targetElement.classList.add('animate-fade-in-up');
-          targetElement.style.opacity = '1';
-          targetElement.style.transform = 'translateY(0)';
-        }
-      });
-    }, observerOptions2);
-
-    sections.forEach(section => {
-      const sectionElement = section as HTMLElement;
-      sectionElement.style.opacity = '0';
-      sectionElement.style.transform = 'translateY(30px)';
-      sectionElement.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
-      observer2.observe(section);
-    });
+    window.addEventListener("scroll", updateActiveNav, { passive: true });
+    updateActiveNav();
 
     return () => {
-      navLinks.forEach(link => {
-        link.removeEventListener('click', handleNavClick);
-      });
-      observer.disconnect();
-      observer2.disconnect();
+      window.removeEventListener("scroll", updateActiveNav);
     };
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-50 font-sans">
-      {/* Header */}
-      {/* Main Layout */}
-      <div className="flex max-w-7xl mx-auto">
-        {/* Left Navigation */}
-        <aside className="w-56 bg-gray-50 h-screen sticky top-20 hidden lg:block">
-          <nav className="p-6">
-            <ul className="space-y-2">
-              <li><span className="nav-link block py-2 px-3 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-200 transition-colors cursor-pointer" data-section="tldr">TL;DR</span></li>
-              <li><span className="nav-link block py-2 px-3 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-200 transition-colors cursor-pointer" data-section="impact">Impact</span></li>
-              <li><span className="nav-link block py-2 px-3 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-200 transition-colors cursor-pointer" data-section="context">Context</span></li>
-              <li><span className="nav-link block py-2 px-3 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-200 transition-colors cursor-pointer" data-section="goals">Goals</span></li>
-              <li><span className="nav-link block py-2 px-3 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-200 transition-colors cursor-pointer" data-section="approach">Approach</span></li>
-              <li><span className="nav-link block py-2 px-3 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-200 transition-colors cursor-pointer" data-section="reflect">Reflect</span></li>
-            </ul>
-          </nav>
-        </aside>
+    <div className="offerplz-case min-h-screen font-sans" style={{ background: "#f4f7f8" }}>
+      <nav className="fixed top-1/2 -translate-y-1/2 z-50 hidden lg:block" style={{ left: "calc(50% - 680px)" }} aria-label="Case study sections">
+        <ul className="flex flex-col gap-1">
+          {NAV_SECTIONS.map(([id, label]) => (
+            <li key={id}>
+              <button type="button" onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" })} className="flex items-center gap-2 py-1 cursor-pointer transition-all duration-200" style={{ color: activeSection === id ? "#1f2937" : "#9ca3af" }}>
+                <span style={{ width: activeSection === id ? 20 : 8, height: 1.5, background: activeSection === id ? "#2563EB" : "#d1d5db", borderRadius: 2, flexShrink: 0, transition: "width 0.25s ease" }} />
+                <span className="text-[11px] font-medium tracking-wide">{label}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
-        {/* Right Content */}
-        <main className="flex-1 lg:ml-8">
+      <div className="max-w-[960px] mx-auto">
+        <main id="main-content">
           {/* Hero Section */}
           <section id="hero" className="px-6 py-16">
-            <div className="max-w-4xl">
+            <div>
               {/* Tag Row */}
               <div className="flex flex-wrap gap-3 mb-6">
-                <span className="px-3 py-1 bg-gray-100 text-gray-500 rounded-full text-sm font-medium shadow-sm">UX Research</span>
-                <span className="px-3 py-1 bg-gray-100 text-gray-500 rounded-full text-sm font-medium shadow-sm">CareerTech</span>
-                <span className="px-3 py-1 bg-gray-100 text-gray-500 rounded-full text-sm font-medium shadow-sm">AI/ML</span>
-                <span className="px-3 py-1 bg-gray-100 text-gray-500 rounded-full text-sm font-medium shadow-sm">0→1 Product Build</span>
+                <span className="px-3 py-1 rounded-full text-[13px] font-medium">UX Research</span>
+                <span className="px-3 py-1 rounded-full text-[13px] font-medium">CareerTech</span>
+                <span className="px-3 py-1 rounded-full text-[13px] font-medium">AI/ML</span>
+                <span className="px-3 py-1 rounded-full text-[13px] font-medium">0→1 Product Build</span>
               </div>
               
               {/* Project Title */}
-              <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">Offerplz</h1>
+              <h1 className={`${T.h1} text-gray-900 mb-4`}>Offerplz</h1>
               
               {/* One-liner Description */}
-              <p className="text-lg lg:text-xl text-gray-600 mb-8 leading-relaxed">
+              <p className="text-base text-gray-600 mb-6 leading-relaxed max-w-3xl">
                 Designing an intelligent career guidance system that helps professionals navigate their career journey
               </p>
               
               {/* Metadata Row */}
-              <div className="grid grid-cols-5 gap-8 mb-12 text-sm">
-                <div>
-                  <span className="font-medium text-gray-500">Company</span>
-                  <p className="text-gray-900">spklAI</p>
-                </div>
-                <div>
-                  <span className="font-medium text-gray-500">Role</span>
-                  <p className="text-gray-900">Lead UX Designer</p>
-                </div>
-                <div>
-                  <span className="font-medium text-gray-500">Duration</span>
-                  <p className="text-gray-900">2 months</p>
-                </div>
-                <div>
-                  <span className="font-medium text-gray-500">Tools</span>
-                  <p className="text-gray-900">Figma</p>
-                </div>
-                <div>
-                  <span className="font-medium text-gray-500">Year</span>
-                  <p className="text-gray-900">2024</p>
-                </div>
+              <div className="flex flex-wrap gap-6 text-base text-gray-600 mb-8">
+                <span><strong>Company:</strong> spklAI</span>
+                <span><strong>Role:</strong> Lead UX Designer</span>
+                <span><strong>Duration:</strong> 2 months</span>
+                <span><strong>Tools:</strong> Figma</span>
+                <span><strong>Year:</strong> 2024</span>
               </div>
               
               {/* Hero Visual */}
-              <div className="bg-gray-100 rounded-lg shadow-lg mb-16 overflow-hidden">
+              <div className="mb-16 overflow-hidden rounded-xl">
                 <div className="w-full rounded-lg overflow-hidden">
                   <Image 
                     src="/offer_mock.png"
@@ -166,30 +102,30 @@ export default function Offerplz() {
 
           {/* TL;DR Section */}
           <section id="tldr" className="px-6 py-16 border-t border-gray-200">
-            <div className="max-w-4xl">
-              <h2 className="text-3xl font-bold text-gray-900 mb-8">TL;DR</h2>
+            <div>
+              <h2 className={`${T.h2} text-gray-900 mb-8`}>TL;DR</h2>
               <div className="mb-8">
-                <p className="text-lg text-gray-600 leading-relaxed mb-4">
+                <p className="text-base text-gray-600 leading-relaxed mb-6">
                   Offerplz redefines resume creation with an AI-driven platform that transforms raw experience into polished, recruiter-ready narratives in minutes. As the UX Designer, I led user research, defined the MVP scope, and designed the end-to-end product experience from editor to export.
                 </p>
               </div>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-gray-50 rounded-lg p-6 border border-gray-200 transform hover:scale-105 transition-all duration-300">
-                  <h3 className="text-lg font-bold text-gray-900 mb-3">Problem</h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">
+                  <h3 className={`${T.label} text-[#2563EB] mb-3`}>Problem</h3>
+                  <p className="text-base text-gray-600 leading-relaxed">
                     Job seekers struggle to craft impactful project bullet points; generic task lists dominate resumes, weakening recruiter appeal.
                   </p>
                 </div>
                 <div className="bg-gray-50 rounded-lg p-6 border border-gray-200 transform hover:scale-105 transition-all duration-300">
-                  <h3 className="text-lg font-bold text-gray-900 mb-3">Solution</h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">
+                  <h3 className={`${T.label} text-[#2563EB] mb-3`}>Solution</h3>
+                  <p className="text-base text-gray-600 leading-relaxed">
                     Offerplz uses AI to generate tailored, results-driven project bullets in a clean, distraction-free resume editor.
                   </p>
                 </div>
               </div>
 
               <div id="impact" className="mt-8 bg-white rounded-xl p-6 border border-gray-200">
-                <h3 className="text-xl font-bold text-gray-900 mb-5">Impact</h3>
+                <h3 className={`${T.label} text-[#2563EB] mb-5`}>Impact</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-2">
                   <div className="rounded-lg bg-gray-50 p-4 text-center">
                     <p className="text-2xl font-bold text-gray-900">10,000</p>
@@ -210,8 +146,9 @@ export default function Offerplz() {
 
           {/* Context Section */}
           <section id="context" className="px-6 py-16 border-t border-gray-200">
-            <div className="max-w-4xl">
-              <h2 className="text-3xl font-bold text-gray-900 mb-8">Context</h2>
+            <div>
+              <p className={`${T.label} text-[#2563EB] mb-3`}>Context</p>
+              <h2 className={`${T.h2} text-gray-900 mb-8`}>Career stories deserve evidence, not filler</h2>
               
               <div className="space-y-8">
                 <p className="text-lg text-gray-600 leading-relaxed">
@@ -238,8 +175,9 @@ export default function Offerplz() {
 
           {/* Goals Section */}
           <section id="goals" className="px-6 py-16 border-t border-gray-200">
-            <div className="max-w-4xl">
-              <h2 className="text-3xl font-bold text-gray-900 mb-8">Goals</h2>
+            <div>
+              <p className={`${T.label} text-[#2563EB] mb-3`}>Product Goals</p>
+              <h2 className={`${T.h2} text-gray-900 mb-8`}>Help candidates articulate their impact</h2>
               
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200 border-l-4 border-l-gray-300 transform hover:scale-105 transition-all duration-300">
@@ -264,8 +202,9 @@ export default function Offerplz() {
 
           {/* Approach Section */}
           <section id="approach" className="px-6 py-16 border-t border-gray-200">
-            <div className="max-w-4xl">
-              <h2 className="text-3xl font-bold text-gray-900 mb-8">Approach</h2>
+            <div>
+              <p className={`${T.label} text-[#2563EB] mb-3`}>Design Process</p>
+              <h2 className={`${T.h2} text-gray-900 mb-8`}>Turn ambiguity into a focused career workflow</h2>
               
               <div className="space-y-16">
                 {/* Phase 1 - Identifying the Gap */}
@@ -484,8 +423,9 @@ export default function Offerplz() {
 
           {/* Reflect Section */}
           <section id="reflect" className="px-6 py-16 border-t border-gray-200">
-            <div className="max-w-4xl">
-              <h2 className="text-3xl font-bold text-gray-900 mb-8">Reflect</h2>
+            <div>
+              <p className={`${T.label} text-[#2563EB] mb-3`}>Reflection</p>
+              <h2 className={`${T.h2} text-gray-900 mb-8`}>Credibility matters more than novelty</h2>
               
               <div className="space-y-6">
                 <p className="text-lg text-gray-600 leading-relaxed">
@@ -550,7 +490,7 @@ export default function Offerplz() {
 
           {/* Copyright */}
           <div className="text-center text-gray-600 text-sm">
-            © 2024 Rebecca Huang. All rights reserved.
+            © 2026 Rebecca Huang. All rights reserved.
           </div>
         </div>
       </footer>

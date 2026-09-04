@@ -4,19 +4,57 @@ h1, h2, h3, h4, h5, h6 {
   font-family: "Satoshi", sans-serif;
 }
 
-/* Custom Thinking Emoji Cursor */
-* {
-  cursor: url("data:image/svg+xml,%3Csvg width='32' height='32' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext y='24' font-size='24'%3E🤔%3C/text%3E%3C/svg%3E") 16 16, auto !important;
+/* Project footers keep only project-to-project navigation. */
+footer .flex.justify-center.space-x-6 {
+  display: none;
 }
 
-/* Override for clickable elements to show pointer behavior */
-a, button, [role="button"], input[type="submit"], input[type="button"], .cursor-pointer {
-  cursor: url("data:image/svg+xml,%3Csvg width='32' height='32' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext y='24' font-size='20'%3E👆%3C/text%3E%3C/svg%3E") 16 16, pointer !important;
+/* The persistent dock is the sole project-to-project navigation. */
+.py-20.px-6.text-center.border-t.border-gray-100,
+footer > .max-w-7xl > .flex.justify-between.items-center {
+  display: none;
 }
 
-/* Interactive elements should keep emoji cursor */
-.silk-wave, .floating-element {
-  cursor: url("data:image/svg+xml,%3Csvg width='32' height='32' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext y='24' font-size='24'%3E🤔%3C/text%3E%3C/svg%3E") 16 16, auto !important;
+/* FileGPT now follows the same restrained case-study language as OpenPromo and BioVision. */
+.filegpt-case .rounded-xl.shadow-sm,
+.filegpt-case .rounded-xl.shadow-lg,
+.filegpt-case .rounded-2xl.shadow-sm {
+  box-shadow: none;
+}
+
+.filegpt-case .hover\:scale-105:hover {
+  transform: none;
+}
+
+.filegpt-case .bg-gray-50.rounded-lg,
+.filegpt-case .bg-white.rounded-xl {
+  background: transparent;
+}
+
+.filegpt-case #hero span.rounded-full {
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.15);
+  color: #2563eb;
+}
+
+.offerplz-case .rounded-xl.shadow-sm,
+.offerplz-case .rounded-xl.shadow-lg {
+  box-shadow: none;
+}
+
+.offerplz-case .hover\:scale-105:hover {
+  transform: none;
+}
+
+.offerplz-case .bg-gray-50.rounded-lg,
+.offerplz-case .bg-white.rounded-xl {
+  background: transparent;
+}
+
+.offerplz-case #hero span.rounded-full {
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.15);
+  color: #2563eb;
 }
 
 /* Continuous Ocean-like Wave Animation */

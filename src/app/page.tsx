@@ -25,6 +25,7 @@ const VERBS = ["design", "build", "ship"];
 
 export default function Home() {
   const [verbIdx, setVerbIdx] = useState(0);
+  const cursorGlowRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -34,15 +35,71 @@ export default function Home() {
     return () => clearInterval(interval);
   }, []);
 
+  useEffect(() => {
+    const respectsReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    if (respectsReducedMotion.matches) return;
+
+    const target = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.4 };
+    const current = { ...target };
+    let frameId: number;
+
+    const moveGlow = (event: MouseEvent) => {
+      target.x = event.clientX;
+      target.y = event.clientY;
+    };
+
+    const renderGlow = () => {
+      current.x += (target.x - current.x) * 0.09;
+      current.y += (target.y - current.y) * 0.09;
+
+      if (cursorGlowRef.current) {
+        cursorGlowRef.current.style.setProperty("--glow-x", `${current.x}px`);
+        cursorGlowRef.current.style.setProperty("--glow-y", `${current.y}px`);
+      }
+
+      frameId = requestAnimationFrame(renderGlow);
+    };
+
+    window.addEventListener("mousemove", moveGlow, { passive: true });
+    frameId = requestAnimationFrame(renderGlow);
+
+    return () => {
+      window.removeEventListener("mousemove", moveGlow);
+      cancelAnimationFrame(frameId);
+    };
+  }, []);
+
   return (
     <div className="min-h-screen scroll-smooth" style={{ background: "#f4f7f8" }}>
       {/* Floating gradient orbs */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden" style={{ zIndex: 0 }}>
+        <div ref={cursorGlowRef} className="cursor-glow" aria-hidden="true" />
         <div style={{ position: "absolute", width: 800, height: 800, borderRadius: "50%", background: "radial-gradient(circle, rgba(87,125,152,0.18) 0%, transparent 65%)", top: "-15%", left: "-10%", animation: "orb1 12s ease-in-out infinite alternate" }} />
         <div style={{ position: "absolute", width: 700, height: 700, borderRadius: "50%", background: "radial-gradient(circle, rgba(69,98,124,0.14) 0%, transparent 65%)", top: "20%", right: "-12%", animation: "orb2 15s ease-in-out infinite alternate" }} />
         <div style={{ position: "absolute", width: 600, height: 600, borderRadius: "50%", background: "radial-gradient(circle, rgba(75,115,91,0.12) 0%, transparent 65%)", bottom: "5%", left: "15%", animation: "orb3 10s ease-in-out infinite alternate" }} />
       </div>
       <style>{`
+        .cursor-glow {
+          --glow-x: 50vw;
+          --glow-y: 40vh;
+          position: fixed;
+          inset: 0;
+          background: radial-gradient(
+            560px circle at var(--glow-x) var(--glow-y),
+            rgba(87, 125, 152, 0.34) 0%,
+            rgba(87, 125, 152, 0.17) 22%,
+            rgba(87, 125, 152, 0.06) 48%,
+            transparent 72%
+          );
+          will-change: background;
+        }
+        @media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+          .cursor-glow {
+            --glow-x: 50vw;
+            --glow-y: 40vh;
+          }
+        }
         @keyframes orb1 { from { transform: translate(0, 0); } to { transform: translate(40px, 60px); } }
         @keyframes orb2 { from { transform: translate(0, 0); } to { transform: translate(-50px, 40px); } }
         @keyframes orb3 { from { transform: translate(0, 0); } to { transform: translate(30px, -40px); } }

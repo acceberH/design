@@ -740,7 +740,7 @@ export default function BarBuddyCaseStudy() {
                 </svg>
               </a>
             </div>
-            <p className="text-gray-600 text-sm">© 2024 Rebecca Huang. All rights reserved.</p>
+            <p className="text-gray-600 text-sm">© 2026 Rebecca Huang. All rights reserved.</p>
           </div>
         </div>
       </footer>

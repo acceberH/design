@@ -2,78 +2,43 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, MouseEvent, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { scopedHref } from "@/lib/routeScope";
 
+const NAV_SECTIONS = [
+  ["tldr", "TL;DR"], ["context", "Context"], ["approach", "Design Process"], ["reflect", "Reflection"],
+] as const;
+
+const T = {
+  h1: "text-[48px] font-medium leading-tight tracking-tight",
+  h2: "text-[28px] font-medium leading-snug tracking-tight",
+  h3: "text-[20px] font-medium leading-snug",
+  label: "text-[11px] font-medium uppercase tracking-[0.1em]",
+} as const;
+
 export default function FileGPT() {
   const pathname = usePathname();
+  const [activeSection, setActiveSection] = useState("");
   const impactAnimatedRef = useRef(false);
   const [impactUsers, setImpactUsers] = useState(0);
   const [impactSatisfaction, setImpactSatisfaction] = useState(0);
 
-  const scrollToSection = (id: string) => (e: MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
   useEffect(() => {
-    // Smooth scrolling and active navigation
-    const navLinks = document.querySelectorAll('.nav-link');
-    const sections = document.querySelectorAll('section[id]');
-    
-    // Highlight active section
-    function updateActiveNav() {
-      let current = '';
-      sections.forEach(section => {
-        const sectionTop = (section as HTMLElement).offsetTop - 100;
-        if (window.pageYOffset >= sectionTop) {
-          current = section.getAttribute('id') || '';
-        }
+    const updateActiveNav = () => {
+      let current = "";
+      NAV_SECTIONS.forEach(([id]) => {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top <= 160) current = id;
       });
-      
-      navLinks.forEach(link => {
-        link.classList.remove('bg-gray-200', 'text-indigo-600');
-        if (link.getAttribute('href')?.substring(1) === current) {
-          link.classList.add('bg-gray-200', 'text-indigo-600');
-        }
-      });
-    }
-    
-    // Scroll-triggered animations
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
+      setActiveSection(current);
     };
-    
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const targetElement = entry.target as HTMLElement;
-          targetElement.classList.add('animate-fade-in-up');
-          targetElement.style.opacity = '1';
-          targetElement.style.transform = 'translateY(0)';
-        }
-      });
-    }, observerOptions);
-    
-    // Observe all sections
-    sections.forEach((section, index) => {
-      const sectionElement = section as HTMLElement;
-      sectionElement.style.opacity = '0';
-      sectionElement.style.transform = 'translateY(40px)';
-      sectionElement.style.transition = 'opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1)';
-      sectionElement.style.transitionDelay = `${index * 100}ms`;
-      observer.observe(section);
-    });
-    
-    window.addEventListener('scroll', updateActiveNav);
+
+    window.addEventListener("scroll", updateActiveNav, { passive: true });
     updateActiveNav();
 
-    // Cleanup
     return () => {
-      window.removeEventListener('scroll', updateActiveNav);
-      observer.disconnect();
+      window.removeEventListener("scroll", updateActiveNav);
     };
   }, []);
 
@@ -126,47 +91,48 @@ export default function FileGPT() {
   }, []);
 
   return (
-    <div className="bg-gray-50 font-sans">
-      {/* Header */}
-      {/* Main Layout */}
-      <div className="flex max-w-7xl mx-auto">
-        
-        {/* Left Navigation */}
-        <aside className="w-56 bg-gray-50 h-screen sticky top-20 hidden lg:block">
-          <nav className="p-6">
-            <ul className="space-y-2">
-              <li><a href="#tldr" onClick={scrollToSection("tldr")} className="nav-link block py-2 px-3 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-200 transition-colors cursor-pointer">TL;DR</a></li>
-              <li><a href="#impact" onClick={scrollToSection("impact")} className="nav-link block py-2 px-3 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-200 transition-colors cursor-pointer">Impact</a></li>
-              <li><a href="#context" onClick={scrollToSection("context")} className="nav-link block py-2 px-3 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-200 transition-colors cursor-pointer">Context</a></li>
-              <li><a href="#approach" onClick={scrollToSection("approach")} className="nav-link block py-2 px-3 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-200 transition-colors cursor-pointer">Approach</a></li>
-              <li><a href="#reflect" onClick={scrollToSection("reflect")} className="nav-link block py-2 px-3 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-200 transition-colors cursor-pointer">Reflect</a></li>
-            </ul>
-          </nav>
-        </aside>
+    <div className="filegpt-case font-sans" style={{ background: "#f4f7f8" }}>
+      <nav className="fixed top-1/2 -translate-y-1/2 z-50 hidden lg:block" style={{ left: "calc(50% - 680px)" }} aria-label="Case study sections">
+        <ul className="flex flex-col gap-1">
+          {NAV_SECTIONS.map(([id, label]) => (
+            <li key={id}>
+              <button
+                type="button"
+                onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" })}
+                className="flex items-center gap-2 py-1 cursor-pointer transition-all duration-200"
+                style={{ color: activeSection === id ? "#1f2937" : "#9ca3af" }}
+              >
+                <span style={{ width: activeSection === id ? 20 : 8, height: 1.5, background: activeSection === id ? "#2563EB" : "#d1d5db", borderRadius: 2, flexShrink: 0, transition: "width 0.25s ease" }} />
+                <span className="text-[11px] font-medium tracking-wide">{label}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
-        {/* Right Content */}
-        <main className="flex-1 lg:ml-8">
+      <div className="max-w-[960px] mx-auto">
+        <main id="main-content">
           
           {/* Hero Section */}
           <section id="hero" className="px-6 py-16">
-            <div className="max-w-4xl">
+            <div>
               {/* Tag Row */}
               <div className="flex flex-wrap gap-3 mb-6">
-                <span className="px-3 py-1 bg-gray-100 text-gray-500 rounded-full text-sm font-medium shadow-sm">UX Research</span>
-                <span className="px-3 py-1 bg-gray-100 text-gray-500 rounded-full text-sm font-medium shadow-sm">AI/ML</span>
-                <span className="px-3 py-1 bg-gray-100 text-gray-500 rounded-full text-sm font-medium shadow-sm">Product Design</span>
+                <span className="px-3 py-1 rounded-full text-[13px] font-medium">UX Research</span>
+                <span className="px-3 py-1 rounded-full text-[13px] font-medium">AI/ML</span>
+                <span className="px-3 py-1 rounded-full text-[13px] font-medium">Product Design</span>
               </div>
               
               {/* Project Title */}
-              <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">FileGPT</h1>
+              <h1 className={`${T.h1} text-gray-900 mb-4`}>FileGPT</h1>
               
               {/* One-liner Description */}
-              <p className="text-lg lg:text-xl text-gray-600 mb-6 leading-relaxed">
+              <p className="text-base text-gray-600 mb-6 leading-relaxed max-w-3xl">
                 FileGPT is an AI-powered platform that allows users to interact with documents, videos, and audio through conversation, turning complex content into accessible insights.
               </p>
               
               {/* Metadata Row */}
-              <div className="flex flex-wrap gap-6 text-sm text-gray-600 mb-8">
+              <div className="flex flex-wrap gap-6 text-base text-gray-600 mb-8">
                 <span><strong>Company:</strong> SpklAI</span>
                 <span><strong>Role:</strong> UX Designer & Researcher</span>
                 <span><strong>Tools:</strong> Figma</span>
@@ -176,8 +142,8 @@ export default function FileGPT() {
               </div>
               
               {/* Hero Visual */}
-              <div className="bg-gray-50 rounded-xl shadow-lg overflow-hidden p-8 transform hover:scale-105 transition-all duration-500">
-                <div className="w-full rounded-lg overflow-hidden">
+              <div className="overflow-hidden rounded-xl">
+                <div className="w-full overflow-hidden">
                   <Image 
                     src="/filegpt_mockup.png"
                     alt="FileGPT Application Mockup"
@@ -193,32 +159,32 @@ export default function FileGPT() {
 
           {/* TL;DR Section */}
           <section id="tldr" className="px-6 py-16 border-t border-gray-200">
-            <div className="max-w-4xl">
-              <h2 className="text-5xl lg:text-6xl font-extrabold tracking-tight text-gray-900 mb-8">TL;DR</h2>
+            <div>
+              <h2 className={`${T.h2} text-gray-900 mb-8`}>TL;DR</h2>
               <div className="mb-8">
-                <p className="text-lg text-gray-600 leading-relaxed mb-4">
+                <p className="text-base text-gray-600 leading-relaxed mb-6">
                   FileGPT is an AI-powered platform that help users summarize and interact with research papers, videos, and audio files. As UX Designer & Researcher, I led research, interaction design, and usability testing to transform a raw API into a usable, intuitive product.
                 </p>
               </div>
               
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-gray-50 rounded-lg p-6 border border-gray-200 transform hover:scale-105 transition-all duration-300">
-                  <h3 className="text-xs font-bold tracking-widest uppercase text-gray-900 mb-3">Problem</h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">
+                  <h3 className={`${T.label} text-[#2563EB] mb-3`}>Problem</h3>
+                  <p className="text-base text-gray-600 leading-relaxed">
                     Most researchers and students lacked effective tools to summarize academic papers or lectures. They spent hours extracting insights manually, reducing efficiency and slowing progress.
                   </p>
                 </div>
 
                 <div className="bg-gray-50 rounded-lg p-6 border border-gray-200 transform hover:scale-105 transition-all duration-300">
-                  <h3 className="text-xs font-bold tracking-widest uppercase text-gray-900 mb-3">Solution</h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">
+                  <h3 className={`${T.label} text-[#2563EB] mb-3`}>Solution</h3>
+                  <p className="text-base text-gray-600 leading-relaxed">
                     Designed a GPT-powered conversational tool where users could upload files and &quot;chat with documents.&quot; The UI prioritized clarity, persistent context, and inline citations to build trust.
                   </p>
                 </div>
               </div>
 
               <section id="impact" className="mt-10">
-                <h3 className="text-xl font-bold text-gray-900 mb-4">Impact</h3>
+                <h3 className={`${T.label} text-[#2563EB] mb-4`}>Impact</h3>
                 <div className="space-y-3 text-gray-700">
                   <div className="flex items-baseline justify-between gap-4 border-b border-gray-200 py-5">
                     <p className="text-sm text-gray-800">Monthly active users in month one</p>
@@ -239,9 +205,9 @@ export default function FileGPT() {
 
           {/* Context Section */}
           <section id="context" className="px-6 py-16 border-t border-gray-200">
-            <div className="max-w-4xl">
-              <span className="text-xs font-bold tracking-widest uppercase text-gray-400 mb-3 block">Research</span>
-              <h2 className="text-4xl font-extrabold tracking-tight text-gray-900 mb-8">Context</h2>
+            <div>
+              <span className={`${T.label} text-[#2563EB] mb-3 block`}>Context</span>
+              <h2 className={`${T.h2} text-gray-900 mb-8`}>From content overload to grounded answers</h2>
               
               <div className="space-y-8">
 
@@ -282,9 +248,9 @@ export default function FileGPT() {
 
           {/* Approach Section */}
           <section id="approach" className="px-6 py-16 border-t border-gray-200">
-            <div className="max-w-4xl">
-              <span className="text-xs font-bold tracking-widest uppercase text-gray-400 mb-3 block">Design Process</span>
-              <h2 className="text-4xl font-extrabold tracking-tight text-gray-900 mb-8">Approach</h2>
+            <div>
+              <span className={`${T.label} text-[#2563EB] mb-3 block`}>Design Process</span>
+              <h2 className={`${T.h2} text-gray-900 mb-8`}>Make complex material easier to work with</h2>
               
               {/* Phase 1 - Competitive Analysis */}
               <div className="mb-16">
@@ -454,9 +420,9 @@ export default function FileGPT() {
 
           {/* Reflect Section */}
           <section id="reflect" className="px-6 py-16 border-t border-gray-200">
-            <div className="max-w-4xl">
-              <span className="text-xs font-bold tracking-widest uppercase text-gray-400 mb-3 block">Learnings</span>
-              <h2 className="text-4xl font-extrabold tracking-tight text-gray-900 mb-8">Reflect</h2>
+            <div>
+              <span className={`${T.label} text-[#2563EB] mb-3 block`}>Reflection</span>
+              <h2 className={`${T.h2} text-gray-900 mb-8`}>Trust is a product feature</h2>
               
               <div className="space-y-8">
                 <p className="text-lg text-gray-600 leading-relaxed">
@@ -517,7 +483,7 @@ export default function FileGPT() {
                 </svg>
               </a>
             </div>
-            <p className="text-gray-600 text-sm">© 2024 Rebecca Huang. All rights reserved.</p>
+            <p className="text-gray-600 text-sm">© 2026 Rebecca Huang. All rights reserved.</p>
           </div>
         </div>
       </footer>
