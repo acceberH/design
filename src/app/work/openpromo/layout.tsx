@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ReactNode } from "react";
+import OpenPromoGate from "@/components/OpenPromoGate";
 
 export const metadata: Metadata = {
   title: "Private Case Study",
@@ -20,5 +21,5 @@ export const metadata: Metadata = {
 };
 
 export default function OpenPromoLayout({ children }: { children: ReactNode }) {
-  return children;
+  return <OpenPromoGate destination="/work/openpromo">{children}</OpenPromoGate>;
 }
