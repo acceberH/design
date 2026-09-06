@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState, useEffect } from "react";
-import { motion, useInView, AnimatePresence } from "framer-motion";
+import { motion, useInView, AnimatePresence, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { scopedHref } from "@/lib/routeScope";
 
 const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
@@ -26,7 +26,13 @@ const VERBS = ["design", "build", "ship"];
 export default function Home() {
   const [verbIdx, setVerbIdx] = useState(0);
   const cursorGlowRef = useRef<HTMLDivElement>(null);
+  const scrollShellRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
+  const shouldReduceMotion = useReducedMotion();
+  const { scrollY } = useScroll({ container: scrollShellRef });
+  const heroY = useTransform(scrollY, [0, 520], shouldReduceMotion ? [0, 0] : [0, -32]);
+  const heroOpacity = useTransform(scrollY, [0, 180, 520], shouldReduceMotion ? [1, 1, 1] : [1, 1, 0.3]);
+  const heroScale = useTransform(scrollY, [0, 460], shouldReduceMotion ? [1, 1] : [1, 0.985]);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -143,17 +149,29 @@ export default function Home() {
           background: #f5f5f7;
           border: 1px solid rgba(0,0,0,0.06);
         }
+        .home-scroll-shell {
+          scrollbar-width: none;
+        }
+        .home-scroll-shell::-webkit-scrollbar {
+          display: none;
+        }
       `}</style>
 
-      <div style={{ position: "relative", zIndex: 1 }}>
+      <div
+        ref={scrollShellRef}
+        className="home-scroll-shell relative z-[1] md:h-[100svh] md:overflow-y-auto md:snap-y md:snap-mandatory md:scroll-smooth"
+      >
 
         {/* ── HERO ── */}
-        <section id="hero-section" className="pt-40 pb-20 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-[1000px] mx-auto w-full text-center">
+        <section id="hero-section" className="flex min-h-[100svh] items-center px-4 py-24 sm:px-6 lg:px-8 md:h-[100svh] md:snap-start md:snap-always">
+          <motion.div
+            className="w-full max-w-[75vw] mx-auto text-left"
+            style={{ y: heroY, opacity: heroOpacity, scale: heroScale }}
+          >
 
             {/* Badge */}
             <motion.div
-              className="flex justify-center mb-10"
+              className="flex justify-start mb-10"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease }}
@@ -167,7 +185,7 @@ export default function Home() {
 
             {/* H1 */}
             <motion.h1
-              className="text-[42px] sm:text-[48px] font-semibold text-gray-900 mb-6 leading-[1.1] tracking-[-0.02em]"
+              className="text-left text-[42px] sm:text-[48px] font-semibold text-gray-900 mb-6 leading-[1.1] tracking-[-0.02em]"
               initial={{ opacity: 0, y: 22, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.65, delay: 0.1, ease }}
@@ -177,7 +195,7 @@ export default function Home() {
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.span
                     key={verbIdx}
-                    style={{ display: "inline-block", color: "#577D98" }}
+                    style={{ display: "inline-block", color: "#577D98", fontFamily: "'Instrument Serif', serif", fontStyle: "italic", fontWeight: 400 }}
                     initial={{ y: "100%", opacity: 0 }}
                     animate={{ y: "0%", opacity: 1 }}
                     exit={{ y: "-100%", opacity: 0 }}
@@ -192,27 +210,38 @@ export default function Home() {
 
             {/* Subtitle */}
             <motion.p
-              className="text-[15px] text-gray-500 leading-relaxed text-center whitespace-nowrap mx-auto"
+              className="max-w-[760px] text-left text-[15px] text-gray-500 leading-relaxed"
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.22, ease }}
             >
               3+ years designing and building AI-powered products, focusing on real-world workflows and impact.
             </motion.p>
-          </div>
+          </motion.div>
         </section>
 
 
         {/* ── WORK ── */}
-        <section id="work" className="pt-8 pb-16 px-4 sm:px-6 lg:px-8">
+        <section id="work" className="min-h-[100svh] pt-10 pb-16 px-4 sm:px-6 lg:px-8 md:h-[100svh] md:overflow-y-auto md:snap-start md:snap-always">
           <div className="max-w-[75vw] mx-auto">
-            <FadeIn>
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.7 }}
+              transition={{ duration: 0.55, ease }}
+            >
               <p className="text-[13px] font-semibold uppercase tracking-widest text-gray-400 mb-6">Selected Work</p>
-            </FadeIn>
+            </motion.div>
             <div className="relative">
 
               {/* OpenPromo */}
-              <div className="sticky top-6 z-10">
+              <motion.div
+                className="sticky top-6 z-10"
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 44, scale: 0.985 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.18 }}
+                transition={{ duration: 0.72, delay: shouldReduceMotion ? 0 : 0.12, ease }}
+              >
                 <Link href={scopedHref(pathname, "/work/openpromo")} className="group block">
                   <div className="relative rounded-2xl overflow-hidden h-[500px] transition-all duration-300 hover:-translate-y-2" style={{ boxShadow: "0 2px 16px rgba(0,0,0,0.07)" }}>
                     <Image src="/op-previewnew.png" alt="OpenPromo" width={1920} height={1080} unoptimized className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]" />
@@ -222,7 +251,7 @@ export default function Home() {
                     </div>
                   </div>
                 </Link>
-              </div>
+              </motion.div>
 
               {/* BioVision */}
               <div className="sticky top-10 z-20 mt-4">
@@ -289,8 +318,8 @@ export default function Home() {
         </section>
 
         {/* ── EXPERIENCE ── */}
-        <section className="pt-8 pb-16 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-[75vw] mx-auto">
+        <section className="flex min-h-[100svh] items-center overflow-hidden py-16 px-4 sm:px-6 lg:px-8 md:h-[100svh] md:snap-start md:snap-always">
+          <div className="relative z-[1] w-full max-w-[75vw] mx-auto">
             <FadeIn>
               <p className="text-[13px] font-semibold uppercase tracking-widest text-gray-400 mb-6">Experience</p>
             </FadeIn>
@@ -311,37 +340,29 @@ export default function Home() {
                 </FadeIn>
               ))}
             </div>
+            <FadeIn delay={0.32} className="relative mx-auto mt-12 mb-32 max-w-2xl border-t border-gray-200/80 pt-8 text-center">
+              {[
+                { content: "✦", top: "-18px", left: "-46px", size: "text-2xl", duration: 4.2, y: 7 },
+                { content: "⚡", top: "-8px", right: "-40px", size: "text-2xl", duration: 3.9, y: 8 },
+                { content: "🎯", bottom: "-28px", left: "14%", size: "text-xl", duration: 5.8, y: 6 },
+                { content: "🚀", bottom: "-30px", right: "7%", size: "text-xl", duration: 6.1, y: 6 },
+              ].map((e, i) => (
+                <motion.span
+                  key={i}
+                  aria-hidden="true"
+                  className={`absolute select-none ${e.size}`}
+                  style={{ top: e.top, bottom: e.bottom, left: e.left, right: e.right }}
+                  animate={shouldReduceMotion ? undefined : { y: [-e.y / 2, e.y / 2, -e.y / 2] }}
+                  transition={{ duration: e.duration, repeat: Infinity, ease: "easeInOut" }}
+                >
+                  {e.content}
+                </motion.span>
+              ))}
+              <p className="text-center text-[28px] font-semibold leading-[1.15] tracking-tight text-gray-900 sm:text-[32px]">
+                Do meaningful work, and do it fast enough to matter.
+              </p>
+            </FadeIn>
           </div>
-        </section>
-
-        {/* ── CTA ── */}
-        <section className="relative py-24 px-4 sm:px-6 lg:px-8 border-t border-gray-100 overflow-hidden flex items-center justify-center"
-          style={{ background: "radial-gradient(ellipse at center, #eef3f5 0%, #f6f9fa 70%)" }}>
-
-          {/* Floating emojis with individual drift animations */}
-          {[
-            { content: "✦", top: "22%", left: "12%", size: "text-4xl", duration: 4.2, y: 10 },
-            { content: "🎯", top: "55%", left: "7%",  size: "text-3xl", duration: 5.8, y: 8  },
-            { content: "⚡", top: "20%", right: "10%", size: "text-3xl", duration: 3.9, y: 12 },
-            { content: "🚀", top: "60%", right: "14%", size: "text-3xl", duration: 6.1, y: 7  },
-            { content: "✦", top: "75%", left: "22%",  size: "text-2xl", duration: 4.7, y: 9  },
-          ].map((e, i) => (
-            <motion.span
-              key={i}
-              className={`absolute select-none ${e.size}`}
-              style={{ top: e.top, left: e.left, right: e.right }}
-              animate={{ y: [-e.y / 2, e.y / 2, -e.y / 2] }}
-              transition={{ duration: e.duration, repeat: Infinity, ease: "easeInOut" }}
-            >
-              {e.content}
-            </motion.span>
-          ))}
-
-          <FadeIn>
-            <p className="relative text-[28px] sm:text-[32px] font-semibold text-gray-900 tracking-tight text-center max-w-2xl">
-              Do meaningful work, and do it fast enough to matter.
-            </p>
-          </FadeIn>
         </section>
 
         {/* Footer */}

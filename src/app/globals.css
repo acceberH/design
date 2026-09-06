@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: "Satoshi", sans-serif;
+  font-family: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
 }
 
 /* Project footers keep only project-to-project navigation. */
@@ -326,7 +326,7 @@ footer > .max-w-7xl > .flex.justify-between.items-center {
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "Satoshi", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 

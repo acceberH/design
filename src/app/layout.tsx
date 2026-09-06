@@ -1,11 +1,7 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
-import { Geist } from "next/font/google";
 import "./globals.css";
-// Satoshi loaded via <link> in <head> below
-
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
 import BrandFacehash from "@/components/BrandFacehash";
 import GlobalDock from "@/components/GlobalDock";
 import Tracker from "@/components/Tracker";
@@ -34,8 +30,9 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://api.fontshare.com" />
-        <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,600,700&display=swap" rel="stylesheet" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-5CLKL7MLRR"
           strategy="afterInteractive"
@@ -49,7 +46,7 @@ export default function RootLayout({
           `}
         </Script>
       </head>
-      <body className={`antialiased ${geist.variable}`} style={{ fontFamily: "'Satoshi', sans-serif" }}>
+      <body className="antialiased" style={{ fontFamily: "'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" }}>
         <BrandFacehash />
         <GlobalDock />
         <Tracker />
