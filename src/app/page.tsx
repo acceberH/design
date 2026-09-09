@@ -45,45 +45,21 @@ export default function Home() {
         </div>
         
         <div className="max-w-7xl mx-auto w-full relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <div className="flex space-x-2 mb-4">
-                <span className="px-3 py-1 bg-blue-100 text-blue-800 text-sm font-medium rounded-full">UX Researcher</span>
-                <span className="px-3 py-1 bg-purple-100 text-purple-800 text-sm font-medium rounded-full">Product Designer</span>
-              </div>
-              <p className="text-xl md:text-2xl text-gray-700 font-medium mb-3">Hey! I&apos;m Rebecca</p>
-              <h1 className="text-5xl font-bold text-gray-900 mb-6">
-                Designing Human-Centered AI Products
-              </h1>
-              <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-                I speak both designer and engineer, and I use that to build products that actually ship well. I specialize in enterprise SaaS and AI-powered products where the complexity is real and the stakes are high.
-              </p>
-              <div className="flex space-x-4">
-                <a href="#work" className="bg-purple-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-purple-700 transition-all duration-300 transform hover:scale-105">
-                  View My Work
-                </a>
-                <a href="/v1%20(3).pdf" className="border border-gray-300 text-gray-700 px-6 py-3 rounded-lg font-medium hover:bg-gray-50 transition-all duration-300 transform hover:scale-105">
-                  Download Resume
-                </a>
-              </div>
-            </div>
-            <div className="flex justify-center">
-              <div className="w-80 h-80 rounded-full overflow-hidden shadow-2xl transform hover:scale-105 transition-all duration-500 hover:shadow-3xl animate-fade-in-up floating-element">
-        <Image
-                  src="/me.JPG"
-                  alt="Rebecca Huang - UX Designer & Researcher"
-                  width={320}
-                  height={320}
-                  className="w-full h-full object-cover hover:scale-110 transition-transform duration-700"
-          priority
-        />
-              </div>
-              
-              {/* Interactive Floating Decorative Elements */}
-              <div className="absolute top-20 left-10 w-4 h-4 bg-purple-200 rounded-full floating-element opacity-60 cursor-pointer hover:opacity-90 transition-opacity"></div>
-              <div className="absolute top-40 right-20 w-6 h-6 bg-blue-200 rounded-full floating-element opacity-50 cursor-pointer hover:opacity-80 transition-opacity"></div>
-              <div className="absolute bottom-32 left-20 w-3 h-3 bg-pink-200 rounded-full floating-element opacity-70 cursor-pointer hover:opacity-100 transition-opacity"></div>
-              <div className="absolute bottom-20 right-10 w-5 h-5 bg-indigo-200 rounded-full floating-element opacity-40 cursor-pointer hover:opacity-70 transition-opacity"></div>
+          <div className="max-w-3xl">
+            <p className="text-xl md:text-2xl text-gray-700 font-medium mb-3">Hey! I&apos;m Rebecca</p>
+            <h1 className="text-5xl font-bold text-gray-900 mb-6">
+              Designing Human-Centered AI Products
+            </h1>
+            <p className="text-xl text-gray-600 mb-8 leading-relaxed">
+              I speak both designer and engineer, and I use that to build products that actually ship well. I specialize in enterprise SaaS and AI-powered products where the complexity is real and the stakes are high.
+            </p>
+            <div className="flex space-x-4">
+              <a href="#work" className="bg-purple-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-purple-700 transition-all duration-300 transform hover:scale-105">
+                View My Work
+              </a>
+              <a href="/v1%20(3).pdf" className="border border-gray-300 text-gray-700 px-6 py-3 rounded-lg font-medium hover:bg-gray-50 transition-all duration-300 transform hover:scale-105">
+                Download Resume
+              </a>
             </div>
           </div>
         </div>
