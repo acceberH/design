@@ -366,3 +366,84 @@ body {
 .hover\:shadow-3xl:hover {
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 }
+
+/* -------------------------------------------------------
+   PLAYGROUND — VIEW TRANSITIONS (shared element demo)
+
+   Timing/easing applied to every named + root transition
+   group. 300-400ms is the budget before a morph starts
+   reading as a slide deck animation rather than continuity.
+------------------------------------------------------- */
+::view-transition-group(*) {
+  animation-duration: 360ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The list (square) and detail (wide) crops differ, so the
+   captured old/new snapshots must crop themselves via
+   object-fit instead of the default letterboxed "contain" —
+   otherwise the artwork looks like it's floating in empty
+   space mid-transition. Named per slug since view-transition
+   pseudo-elements don't support wildcard name matching. */
+::view-transition-old(gallery-art-cold-front),
+::view-transition-new(gallery-art-cold-front),
+::view-transition-old(gallery-art-ember-drift),
+::view-transition-new(gallery-art-ember-drift),
+::view-transition-old(gallery-art-night-tide),
+::view-transition-new(gallery-art-night-tide),
+::view-transition-old(gallery-art-glass-bloom),
+::view-transition-new(gallery-art-glass-bloom),
+::view-transition-old(gallery-art-static-field),
+::view-transition-new(gallery-art-static-field),
+::view-transition-old(gallery-art-low-pressure),
+::view-transition-new(gallery-art-low-pressure) {
+  object-fit: cover;
+  height: 100%;
+  width: 100%;
+}
+
+/* -------------------------------------------------------
+   PLAYGROUND — SCROLL-DRIVEN ANIMATION
+
+   animation-duration is meaningless with a scroll/view
+   timeline driving playback — it's only kept nonzero
+   because some engines require it. timeline-scope lets the
+   progress rail (a sibling of the scroller, not a
+   descendant) subscribe to a scroll-timeline it doesn't own.
+------------------------------------------------------- */
+@supports (animation-timeline: scroll()) {
+  .motion-scroll-strip-wrapper {
+    timeline-scope: --motion-strip-scroll;
+  }
+
+  .motion-scroll-strip {
+    scroll-timeline: --motion-strip-scroll inline;
+  }
+
+  .motion-scroll-progress-track {
+    animation-timeline: --motion-strip-scroll;
+    animation-name: playground-scroll-progress;
+    animation-duration: 1ms;
+    animation-fill-mode: both;
+    animation-timing-function: linear;
+  }
+
+  .motion-scroll-reveal-panel {
+    animation-timeline: view(inline);
+    animation-range: entry 0% cover 45%;
+    animation-name: playground-reveal;
+    animation-duration: 1ms;
+    animation-fill-mode: both;
+    animation-timing-function: linear;
+  }
+}
+
+@keyframes playground-scroll-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes playground-reveal {
+  from { opacity: 0.15; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}

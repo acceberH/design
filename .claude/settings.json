@@ -1,7 +1,38 @@
 {
   "permissions": {
     "allow": [
-      "Bash(ffmpeg -i /Users/qiongran.h/design/public/biovisiondemo1.mov -vf \"fps=12,scale=900:-1:flags=lanczos,split[s0][s1];[s0]palettegen=max_colors=128[p];[s1][p]paletteuse=dither=bayer\" -loop 0 /Users/qiongran.h/design/public/biovisiondemo1.gif)"
+      "Bash(ffmpeg -i /Users/qiongran.h/design/public/biovisiondemo1.mov -vf \"fps=12,scale=900:-1:flags=lanczos,split[s0][s1];[s0]palettegen=max_colors=128[p];[s1][p]paletteuse=dither=bayer\" -loop 0 /Users/qiongran.h/design/public/biovisiondemo1.gif)",
+      "Bash(git commit -m ' *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/work/kidooo)",
+      "Bash(curl -s http://localhost:3000/ -o /dev/null -w \"%{http_code}\")",
+      "Bash(curl -s http://localhost:3000/work/kidooo)",
+      "Bash(awk '{print $NF}')",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3001/work/kidooo)",
+      "Bash(npx eslint *)",
+      "Bash(node -e \"require.resolve\\('playwright'\\)\")",
+      "Bash(node -e \"require.resolve\\('playwright-core'\\)\")",
+      "Bash(npx -y playwright --version)",
+      "Bash(npx -y playwright install chromium --with-deps)",
+      "Bash(npx -y playwright@1.63.0 node /private/tmp/claude-501/-Users-qiongran-h-design/4cf1a56d-fc5f-4ed9-bdc9-1b5d77f8eb0c/scratchpad/check-organism.mjs)",
+      "Bash(npm init *)",
+      "Bash(npm install *)",
+      "Bash(node check-organism.mjs)",
+      "Bash(lsof -ti:3000 -sTCP:LISTEN)",
+      "Bash(xargs -r kill)",
+      "Bash(node check-deepdive.mjs)",
+      "Bash(node check-tabs.mjs)",
+      "Bash(mkdir -p \"/Users/qiongran.h/design/src/app/playground/motion/gallery/[slug]\" *)",
+      "Bash(node check-motion.mjs)",
+      "Bash(disown)",
+      "Bash(timeout 30 bash -c 'until curl -sf http://localhost:3000 >/dev/null; do sleep 1; done')",
+      "Bash(node debug-vt.mjs)",
+      "Bash(timeout 45 bash -c 'until curl -sf http://localhost:3000 >/dev/null; do sleep 1; done')"
+    ],
+    "additionalDirectories": [
+      "/tmp",
+      "/private/tmp",
+      "/Users/qiongran.h/design/src/app/playground/motion/gallery"
     ]
   }
 }

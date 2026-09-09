@@ -159,11 +159,11 @@ export default function Home() {
 
       <div
         ref={scrollShellRef}
-        className="home-scroll-shell relative z-[1] md:h-[100svh] md:overflow-y-auto md:snap-y md:snap-mandatory md:scroll-smooth"
+        className="home-scroll-shell relative z-[1] md:h-[100svh] md:overflow-y-auto md:snap-y md:snap-proximity"
       >
 
         {/* ── HERO ── */}
-        <section id="hero-section" className="flex min-h-[100svh] items-center px-4 py-24 sm:px-6 lg:px-8 md:h-[100svh] md:snap-start md:snap-always">
+        <section id="hero-section" className="flex min-h-[100svh] items-center px-4 py-24 sm:px-6 lg:px-8 md:h-[100svh] md:snap-start">
           <motion.div
             className="w-full max-w-[75vw] mx-auto text-left"
             style={{ y: heroY, opacity: heroOpacity, scale: heroScale }}
@@ -222,7 +222,7 @@ export default function Home() {
 
 
         {/* ── WORK ── */}
-        <section id="work" className="min-h-[100svh] pt-10 pb-16 px-4 sm:px-6 lg:px-8 md:h-[100svh] md:overflow-y-auto md:snap-start md:snap-always">
+        <section id="work" className="min-h-[100svh] snap-start pt-10 pb-16 px-4 sm:px-6 lg:px-8">
           <div className="max-w-[75vw] mx-auto">
             <motion.div
               initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
@@ -318,14 +318,14 @@ export default function Home() {
         </section>
 
         {/* ── EXPERIENCE ── */}
-        <section className="flex min-h-[100svh] items-center overflow-hidden py-16 px-4 sm:px-6 lg:px-8 md:h-[100svh] md:snap-start md:snap-always">
+        <section className="flex min-h-[100svh] items-center overflow-hidden py-16 px-4 sm:px-6 lg:px-8 md:h-[100svh] md:snap-start">
           <div className="relative z-[1] w-full max-w-[75vw] mx-auto">
             <FadeIn>
               <p className="text-[13px] font-semibold uppercase tracking-widest text-gray-400 mb-6">Experience</p>
             </FadeIn>
             <div className="flex flex-col">
               {[
-                { period: "2025 — Now",  title: "Freelance",          sub: "Product Designer" },
+                { period: "2026 — Now",  title: "Freelance",          sub: "Product Designer" },
                 { period: "2025 — 2026", title: "Amazon Web Services", sub: "Product Designer · Industry-sponsored Project" },
                 { period: "2025",        title: "AISPIRE",             sub: "UX Design Intern" },
                 { period: "2024 — 2025", title: "OfferPlz",            sub: "Product Designer" },
@@ -366,7 +366,7 @@ export default function Home() {
         </section>
 
         {/* Footer */}
-        <footer className="bg-white border-t border-gray-100 text-gray-500 py-10 px-4 sm:px-6 lg:px-8">
+        <footer className="text-gray-500 py-10 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
             <div className="flex flex-col md:flex-row justify-between items-center">
               <div className="text-[14px] font-medium text-gray-900 mb-4 md:mb-0">Rebecca Huang</div>

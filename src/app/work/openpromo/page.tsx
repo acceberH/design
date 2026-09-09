@@ -186,7 +186,7 @@ export default function OpenPromoCaseStudy() {
                 transition={{ duration: 0.5, delay: 0.18, ease: [0.22,1,0.36,1] as [number,number,number,number] }}
                 className="flex flex-wrap gap-6 text-base text-gray-600 mb-8">
                 <span><strong>Company:</strong> OpenPromo</span>
-                <span><strong>Role:</strong> UX Designer, Researcher</span>
+                <span><strong>Role:</strong> Product Designer</span>
                 <span><strong>Duration:</strong> 7 months</span>
               </motion.div>
               <motion.div initial={{ opacity: 0, scale: 0.97, y: 24 }} animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -238,7 +238,7 @@ export default function OpenPromoCaseStudy() {
               <FadeIn><p className={`${T.label} text-[#2563EB] mb-3`}>Context</p></FadeIn>
               <FadeIn delay={0.04}><h2 className={`${T.h2} text-gray-900 mb-8`}>Small businesses are flying blind</h2></FadeIn>
               <div className="space-y-6">
-                <FadeIn delay={0.05}><p className="text-base text-gray-700 leading-relaxed"><strong>I joined OpenPromo as the sole designer</strong>, owning end-to-end product design for 7 months — from research and strategy through to shipping three core features. I led all UX research, drove the product direction, and took the platform from concept to launch.</p></FadeIn>
+                <FadeIn delay={0.05}><p className="text-base text-gray-700 leading-relaxed">I joined OpenPromo as product designer, working across the product from early research and exploration to design and launch. Over seven months, I contributed to three core features and collaborated closely with the team as the platform evolved.</p></FadeIn>
                 <FadeIn delay={0.08}><p className="text-base text-gray-600 leading-relaxed">Small businesses are outgunned. Enterprise brands have dedicated marketing teams, agency partnerships, and data analysts telling them exactly what content to create next. Small businesses have none of that — just a phone, a few hours a week, and a lot of guessing.</p></FadeIn>
                 <FadeIn delay={0.1}><p className="text-base text-gray-600 leading-relaxed">The real cost isn&apos;t production — <strong>it&apos;s the hours spent deciding what to create</strong>, manually posting to eight platforms, and staring at analytics that don&apos;t tell you what to do next.</p></FadeIn>
                 <ImageReveal delay={0.08}>
@@ -249,7 +249,7 @@ export default function OpenPromoCaseStudy() {
                     </div>
                   </div>
                 </ImageReveal>
-                <FadeIn delay={0.15}><p className="text-base text-gray-700 leading-relaxed">This is the gap OpenPromo was designed to fill — the intelligence layer that SMBs have never had access to. <strong>I identified this gap, framed the design opportunity, and led the system from 0 to 1.</strong></p></FadeIn>
+                <FadeIn delay={0.15}><p className="text-base text-gray-700 leading-relaxed">This is the gap OpenPromo was designed to fill — the intelligence layer that SMBs have never had access to. <strong>I identified this gap, framed the design opportunity, and designed the experience from 0 to 1.</strong></p></FadeIn>
               </div>
             </div>
           </section>
@@ -358,7 +358,7 @@ export default function OpenPromoCaseStudy() {
                   <FadeIn delay={0.05}><p>When I first joined OpenPromo, my assumption was straightforward: <strong>small businesses need better content creation tools.</strong> Specifically, I believed AI video generation would be the highest-value feature — if we could help them produce professional video ads without a production team, that would remove the biggest barrier.</p></FadeIn>
                   <FadeIn delay={0.1}><p className="font-medium text-gray-900">This assumption was wrong.</p></FadeIn>
                   <FadeIn delay={0.15}><p>Through user interviews, a different picture emerged. Small businesses weren&apos;t struggling to create content — many were already posting every day. <strong>The real problem was that they had no idea whether any of it was working, or what to create next.</strong> The bottleneck wasn&apos;t production. It was decision-making.</p></FadeIn>
-                  <FadeIn delay={0.2}><p>This shifted the entire product direction: from a content creation tool to a growth intelligence platform. <strong>I drove this pivot</strong> — AI generation stayed, but as one part of a larger system designed to answer a harder question: what should I create next, and why?</p></FadeIn>
+                  <FadeIn delay={0.2}><p>This shifted the entire product direction: from a content creation tool to a growth intelligence platform. <strong>The research helped inform this pivot</strong> — AI generation stayed, but as one part of a larger system designed to answer a harder question: what should I create next, and why?</p></FadeIn>
                 </div>
                 <ImageReveal delay={0.1} className="mt-8 rounded-2xl overflow-hidden border border-gray-100 max-w-[960px] mx-auto">
                   <img src="/user_journey.svg" alt="User journey map" className="w-full max-w-[80%] mx-auto block" />
@@ -466,7 +466,7 @@ export default function OpenPromoCaseStudy() {
                 <div style={{ display: "flex", alignItems: "center", gap: 20, padding: "8px 4px", marginTop: 4 }}>
                   <div style={{ display: "flex", alignItems: "flex-start", gap: 10, flex: 1 }}>
                     <p style={{ fontSize: 16, color: "#374151", lineHeight: 1.7 }}>
-                      <strong>Impact</strong>{"  "}Reduced context switching and cognitive load,{" "}
+                      <strong className="mb-1 block">Impact:</strong>Reduced context switching and cognitive load,{" "}
                       <span style={{ color: "#16a34a" }}>enabling faster ad creation in under 5 minutes.</span>
                     </p>
                   </div>
@@ -634,7 +634,7 @@ export default function OpenPromoCaseStudy() {
                   <div style={{ display: "flex", alignItems: "center", gap: 20, padding: "8px 4px", marginTop: 4 }}>
                     <div style={{ display: "flex", alignItems: "flex-start", gap: 10, flex: 1 }}>
                       <p style={{ fontSize: 16, color: "#374151", lineHeight: 1.7 }}>
-                        <strong>Impact</strong>{"  "}Replaced manual competitor browsing with automated signals,{" "}
+                      <strong className="mb-1 block">Impact:</strong>Replaced manual competitor browsing with automated signals,{" "}
                         <span style={{ color: "#16a34a" }}>surfacing actionable trends before users have to look.</span>
                       </p>
                     </div>
@@ -799,7 +799,7 @@ export default function OpenPromoCaseStudy() {
                   <div style={{ display: "flex", alignItems: "center", gap: 20, padding: "8px 4px", marginTop: 4 }}>
                     <div style={{ display: "flex", alignItems: "flex-start", gap: 10, flex: 1 }}>
                       <p style={{ fontSize: 16, color: "#374151", lineHeight: 1.7 }}>
-                        <strong>Impact</strong>{"  "}Shifted the product from a reporting tool to an action engine,{" "}
+                      <strong className="mb-1 block">Impact:</strong>Shifted the product from a reporting tool to an action engine,{" "}
                         <span style={{ color: "#16a34a" }}>telling users what to do next — not just what happened.</span>
                       </p>
                     </div>
@@ -833,7 +833,7 @@ export default function OpenPromoCaseStudy() {
                 <ImageReveal delay={0.05}>
                   <div>
                     <p className={`${T.label} text-[#2563EB] mb-3`}>01 — Instant Ad</p>
-                    <p className="text-base text-gray-500 mb-5 leading-relaxed">Unified ad creation and publishing in a single tabbed workspace — eliminating the back-and-forth between two separate screens. <strong>Result: 3× faster ad creation workflow.</strong></p>
+                    <p className="text-base text-gray-500 mb-5 leading-relaxed">Unified ad creation and publishing in a single tabbed workspace — eliminating the back-and-forth between two separate screens. <strong className="mt-3 block">Result: 3× faster ad creation workflow.</strong></p>
                     <Image src="/opinstantad1.png" alt="Instant Ad final design" width={1332} height={1250} unoptimized style={{ width: "90%", height: "auto", display: "block", margin: "0 auto" }} />
                   </div>
                 </ImageReveal>
@@ -851,7 +851,7 @@ export default function OpenPromoCaseStudy() {
                 <ImageReveal delay={0.05}>
                   <div>
                     <p className={`${T.label} text-[#2563EB] mb-3`}>03 — Performance Analytics</p>
-                    <p className="text-base text-gray-500 mb-5 leading-relaxed">AI Recommendations sit above the charts — &ldquo;what to do next&rdquo; is prioritized over &ldquo;what the numbers are.&rdquo; <strong>Result: 70% faster cross-platform publishing.</strong></p>
+                    <p className="text-base text-gray-500 mb-5 leading-relaxed">AI Recommendations sit above the charts — &ldquo;what to do next&rdquo; is prioritized over &ldquo;what the numbers are.&rdquo; <strong className="mt-3 block">Result: 70% faster cross-platform publishing.</strong></p>
                     <img src="/performance_final_design.gif" alt="Performance analytics final design" style={{ maxHeight: "55vh", width: "auto", display: "block", margin: "0 auto" }} />
                   </div>
                 </ImageReveal>
@@ -865,7 +865,7 @@ export default function OpenPromoCaseStudy() {
               <FadeIn><p className={`${T.label} text-[#2563EB] mb-3`}>Reflection</p></FadeIn>
               <FadeIn delay={0.04}><h2 className={`${T.h2} text-gray-900 mb-8`}>AI doesn&apos;t replace strategy — it enables it</h2></FadeIn>
               <FadeIn delay={0.08}>
-                <p className="text-base text-gray-700 leading-relaxed">This project reinforced something I now carry into every engagement: <strong>the most valuable design work happens before the wireframes.</strong> I came in assuming we needed better creation tools. I left having redesigned the product&apos;s core premise. The research pivot I drove from creation to intelligence is what made the product worth building. As AI generation matures, the real differentiator isn&apos;t the content itself. It&apos;s the system that tells you what to create next. <strong>That&apos;s the problem I was most proud to have defined and solved.</strong></p>
+                <p className="text-base text-gray-700 leading-relaxed">This project reinforced something I now carry into every engagement: <strong>the most valuable design work happens before the wireframes.</strong> I came in assuming we needed better creation tools. I left having helped reshape how we approached the core experience. The research-informed pivot from creation to intelligence is what made the product worth building. As AI generation matures, the real differentiator isn&apos;t the content itself. It&apos;s the system that tells you what to create next. <strong>That&apos;s the problem I was most proud to have helped define and work through.</strong></p>
               </FadeIn>
             </div>
           </section>

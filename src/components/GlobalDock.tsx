@@ -36,14 +36,16 @@ const NAV = [
     icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> },
   { idx: 2, key: "about", label: "About me", href: "/about",
     icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg> },
+  { idx: 3, key: "playground", label: "Playground", href: "/playground",
+    icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v18M3 12h18"/><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg> },
 ];
 
 const LINKS = [
-  { idx: 3, key: "email",    label: "Email",    href: "mailto:qiongran.huang@gmail.com",
+  { idx: 4, key: "email",    label: "Email",    href: "mailto:qiongran.huang@gmail.com",
     icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> },
-  { idx: 4, key: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/rebecca-huang-a60388249/",
+  { idx: 5, key: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/rebecca-huang-a60388249/",
     icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg> },
-  { idx: 5, key: "github",   label: "GitHub",   href: "https://github.com/acceberH",
+  { idx: 6, key: "github",   label: "GitHub",   href: "https://github.com/acceberH",
     icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg> },
 ];
 
@@ -120,9 +122,11 @@ export default function GlobalDock() {
   const activeKey =
     pathname === "/" || pathname === "/hr"
       ? "home"
-      : pathname.startsWith("/work") || pathname.startsWith("/hr/work")
-        ? "work"
-        : pathname === "/about" || pathname === "/hr/about"
+        : pathname.startsWith("/work") || pathname.startsWith("/hr/work")
+          ? "work"
+          : pathname === "/playground" || pathname === "/hr/playground"
+            ? "playground"
+          : pathname === "/about" || pathname === "/hr/about"
           ? "about"
           : null;
 
