@@ -12,6 +12,7 @@ const SPRING = "cubic-bezier(0.25, 1, 0.5, 1)";
 const DOCK_PADDING_V = 10;
 
 const PROJECT_ORDER = [
+  "/work/reframe",
   "/work/aispire",
   "/work/openpromo",
   "/work/biovision",
@@ -21,6 +22,7 @@ const PROJECT_ORDER = [
 ];
 
 const HR_PROJECT_ORDER = [
+  "/work/reframe",
   "/work/aispire",
   "/work/openpromo",
   "/work/biovision",
