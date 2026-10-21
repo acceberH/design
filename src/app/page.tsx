@@ -238,11 +238,8 @@ export default function Home() {
               <div className="sticky top-4 z-[5]">
                 <Link href={scopedHref(pathname, "/work/reframe")} className="group block">
                   <div className="relative overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-2" style={{ minHeight: 500, background: "#E7EEE6", boxShadow: "0 2px 16px rgba(0,0,0,0.07)" }}>
-                    <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full" style={{ background: "#F6E8D8" }} />
-                    <div className="absolute -bottom-28 -left-16 h-96 w-96 rounded-full" style={{ background: "#C6D5C7" }} />
-                    <div className="absolute right-[16%] top-[20%] h-56 w-56 rounded-full border-[20px]" style={{ borderColor: "#D9E4D8", background: "#315C4C", boxShadow: "0 20px 40px rgba(38,63,53,0.16)" }} />
-                    <div className="absolute left-8 top-8 z-10"><p className="text-[12px] font-medium uppercase tracking-[0.12em]" style={{ color: "rgba(38,63,53,0.55)" }}>UX Audit · Onboarding · Information Architecture</p><h3 className="mt-2 font-serif text-[42px] leading-none" style={{ color: "#263F35" }}>Reframe<span style={{ color: "#D6A58D" }}>.</span></h3></div>
-                    <div className="absolute bottom-8 left-8 z-10 max-w-[260px] rounded-2xl border border-white/70 bg-[#fffdf8]/85 p-4 backdrop-blur-sm"><p className="text-[13px] leading-5" style={{ color: "#52645A" }}>Turning a 44-screen questionnaire into a clearer question-to-decision journey.</p><span className="mt-3 inline-flex items-center gap-2 text-[12px] font-semibold" style={{ color: "#315C4C" }}>View case study <span>↗</span></span></div>
+                    <div className="absolute left-8 top-8 z-10"><p className="text-[12px] font-medium uppercase tracking-[0.12em]" style={{ color: "rgba(38,63,53,0.55)" }}>Onboarding redesign · Rebrand</p><h3 className="mt-2 font-serif text-[42px] leading-none" style={{ color: "#263F35" }}>Reframe<span style={{ color: "#D6A58D" }}>.</span></h3></div>
+                    <div className="absolute bottom-8 left-8 z-10 max-w-[260px] rounded-2xl border border-white/70 bg-[#fffdf8]/85 p-4 backdrop-blur-sm"><p className="text-[13px] leading-5" style={{ color: "#52645A" }}>A calmer, clearer first step toward behavior change.</p><span className="mt-3 inline-flex items-center gap-2 text-[12px] font-semibold" style={{ color: "#315C4C" }}>View case study <span>↗</span></span></div>
                   </div>
                 </Link>
               </div>
