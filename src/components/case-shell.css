@@ -1,0 +1,61 @@
+.case-bar {
+  position: fixed;
+  z-index: 70;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 18px clamp(20px, 4.3vw, 70px);
+  font: 500 clamp(0.7rem, 0.92vw, 0.86rem) ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.06em;
+  color: #111;
+  background: rgba(244, 244, 241, 0.82);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+.case-bar a { color: inherit; text-decoration: none; transition: opacity 160ms ease; }
+.case-bar a:hover { opacity: 0.55; }
+.case-bar__links { display: flex; gap: clamp(14px, 2.2vw, 34px); }
+.case-bar__swatch { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; }
+
+.case-next {
+  position: relative;
+  z-index: 60;
+  display: grid;
+  gap: 10px;
+  padding: clamp(48px, 9vw, 120px) clamp(20px, 4.3vw, 70px);
+  text-decoration: none;
+  transition: filter 200ms ease;
+}
+.case-next:hover { filter: brightness(1.04); }
+.case-next__label,
+.case-next__type { font: 500 0.8rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.1em; text-transform: uppercase; }
+.case-next__title { font: 760 clamp(3rem, 11vw, 9rem)/0.95 system-ui, -apple-system, "SF Pro Display", Inter, sans-serif; letter-spacing: -0.055em; }
+
+@media (max-width: 640px) {
+  .case-bar__links a:not(:first-child):not(:last-child) { display: none; }
+}
+
+/* the round home badge duplicates the name in the case bar */
+body:has(.case-bar) a[aria-label="Go to home"] { display: none; }
+
+/* Typography: the landing page's voice — heavy, tightly tracked sans headlines and monospace labels.
+   CycleNYC keeps its own campaign typefaces because the page documents them. */
+body:has(.case-bar:not([data-slug="cycle"])) {
+  --case-sans: system-ui, -apple-system, "SF Pro Display", "SF Pro Text", Inter, "Helvetica Neue", sans-serif;
+  --case-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+body:has(.case-bar:not([data-slug="cycle"])) :is(h1, h2) { font-weight: 700; letter-spacing: -0.045em; line-height: 1.04; }
+body:has(.case-bar:not([data-slug="cycle"])) h3 { font-weight: 650; letter-spacing: -0.025em; }
+body:has(.case-bar:not([data-slug="cycle"])) :is(.font-serif, [style*="Georgia"], [style*="Instrument"], [style*="Minion"]) {
+  font-family: var(--case-sans) !important;
+  font-style: normal;
+}
+body:has(.case-bar:not([data-slug="cycle"])) [class*="uppercase"][class*="tracking"] {
+  font-family: var(--case-mono);
+  letter-spacing: 0.08em;
+  font-weight: 500;
+}

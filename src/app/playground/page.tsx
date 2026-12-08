@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import LiquidOrganism, { type Condition } from "@/components/LiquidOrganism";
 import DeepDiveLab from "@/components/playground/DeepDiveLab";
 import MotionLab from "@/components/playground/MotionLab";
+import ClothLab from "@/components/playground/ClothLab";
 
 const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
 type Pointer = { x: number; y: number; active: boolean };
@@ -354,6 +355,9 @@ export default function PlaygroundPage() {
             <section className="rounded-[36px] border border-white/80 bg-white/35 p-4 sm:p-5" style={cardShadow}>
               <div className="mb-7 flex flex-col justify-between gap-4 px-2 pt-2 sm:flex-row sm:items-end"><div><p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#637f91]">Ongoing collection</p><h2 className="mt-2 text-3xl font-semibold tracking-[-0.05em] text-[#102033]">Microinteraction Lab</h2></div><p className="max-w-sm text-sm leading-relaxed text-[#657987]">Small, focused interaction studies. No case studies, just things to play with.</p></div>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">{INTERACTIONS.map((name, index) => <InteractionCard key={name} name={name} index={index} />)}</div>
+            </section>
+            <section className="mt-5 rounded-[36px] border border-white/80 bg-white/35 p-4 sm:p-5" style={cardShadow}>
+              <ClothLab />
             </section>
           </motion.div>
         )}

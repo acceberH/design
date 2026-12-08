@@ -8,6 +8,8 @@ import { scopedHref } from "@/lib/routeScope";
 export default function BrandFacehash() {
   const pathname = usePathname();
 
+  if (pathname === "/" || pathname === "/hr" || /^(\/hr)?\/work\//.test(pathname ?? "")) return null;
+
   return (
     <Link
       href={scopedHref(pathname, "/")}

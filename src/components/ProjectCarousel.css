@@ -1,0 +1,24 @@
+/* Cloth carousel — borderless: the sheets float on the page itself, edge to edge,
+   and may drape past the stage's top and bottom. Overrides the framed stage in globals.css. */
+/* the page frame (main.landing-v2) already clips at the viewport edge, so the section must not clip earlier */
+.landing-v2 .landing-v2__work--carousel { overflow: visible; }
+.landing-v2 .project-carousel__stage {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  min-height: clamp(520px, 50vw, 760px);
+  overflow: visible;
+  background: none;
+  border: 0;
+  perspective: none;
+}
+.landing-v2 .project-carousel__stage::before,
+.landing-v2 .project-carousel__stage::after,
+.landing-v2 .project-carousel__axis { display: none; }
+.landing-v2 .project-carousel__stage:focus-visible { outline: none; }
+.landing-v2 .project-carousel__stage:focus-visible .project-carousel__controls { outline: 2px solid var(--blue); outline-offset: 4px; }
+.landing-v2 .project-carousel__canvas { inset: -16% 0; height: auto; }
+
+
+@media (max-width: 760px) {
+  .landing-v2 .project-carousel__stage { min-height: 460px; }
+}

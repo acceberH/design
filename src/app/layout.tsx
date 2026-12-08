@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import BrandFacehash from "@/components/BrandFacehash";
 import GlobalDock from "@/components/GlobalDock";
+import CaseShell from "@/components/CaseShell";
 import Tracker from "@/components/Tracker";
 
 export const metadata: Metadata = {
@@ -50,7 +51,9 @@ export default function RootLayout({
         <BrandFacehash />
         <GlobalDock />
         <Tracker />
+        <CaseShell part="bar" />
         {children}
+        <CaseShell part="next" />
 <Analytics />
       </body>
     </html>

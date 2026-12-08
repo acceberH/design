@@ -1,0 +1,21 @@
+.fx-word { display: inline-block; }
+.fx-line { position: relative; }
+.fx-char { display: inline-block; }
+
+/* Cursor of the "type" effect */
+.fx-cursor {
+  position: absolute;
+  top: 0.12em;
+  width: 0.5em;
+  height: 0.95em;
+  background: #385df6;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Above-the-fold text stays hidden until its effect takes over. If scripts never run,
+   or reduced motion is on, it is shown (the animation is a fail-safe, not the effect). */
+@media (prefers-reduced-motion: no-preference) {
+  [data-fx-hero]:not([data-fx-ready]) { opacity: 0; animation: fx-failsafe 0s 3s forwards; }
+  @keyframes fx-failsafe { to { opacity: 1; } }
+}
