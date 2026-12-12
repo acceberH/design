@@ -147,7 +147,7 @@ export default function GlobalDock() {
     return () => window.removeEventListener("keydown", onKey);
   }, [isProjectPage, prevProject, nextProject, router]);
 
-  if (pathname === "/" || pathname === "/hr" || /^(\/hr)?\/work\//.test(pathname ?? "")) return null;
+  if (pathname === "/" || pathname === "/hr" || /^(\/hr)?\/(work(\/|$)|playground\/?$)/.test(pathname ?? "")) return null;
 
   const pillStyle: React.CSSProperties = {
     pointerEvents: "auto",

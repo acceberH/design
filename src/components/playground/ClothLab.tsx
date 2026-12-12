@@ -196,7 +196,7 @@ export default function ClothLab() {
       <div ref={hostRef} className="relative h-[520px] cursor-grab overflow-hidden rounded-[28px] active:cursor-grabbing" style={{ background: "radial-gradient(circle at 50% 30%, #fbfcfc, #e7edf0)" }} aria-label="A cloth poster you can drag and brush" />
       <div className="flex flex-col gap-5 rounded-[28px] bg-white/60 p-5">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#637f91]">Study 05</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#637f91]">No. 04 · Cloth</p>
           <h3 className="mt-2 text-2xl font-semibold tracking-[-0.04em] text-[#102033]">Cloth Lab</h3>
           <p className="mt-2 text-sm leading-relaxed text-[#657987]">The physics behind the landing page: a spring, drag against the surface, and wind that grows with speed.</p>
         </div>

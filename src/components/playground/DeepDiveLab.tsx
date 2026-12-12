@@ -3,47 +3,9 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Reorder, useDragControls } from "framer-motion";
+import { LabCard as DeepDiveCard, LabSection } from "@/components/playground/lab";
 
-/* -------------------------------------------------------
-   CARD SHELL
-------------------------------------------------------- */
-
-function DeepDiveCard({
-  index,
-  eyebrow,
-  dark,
-  full,
-  children,
-}: {
-  index: number;
-  eyebrow: string;
-  dark?: boolean;
-  full?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <article
-      className={`${full ? "lg:col-span-2" : ""} rounded-[28px] border p-6 ${
-        dark ? "border-[#29475d] bg-[#15283a] text-white" : "border-white/80 bg-[#f7faf9] text-[#173044]"
-      }`}
-      style={{
-        boxShadow: dark
-          ? "0 12px 40px rgba(17,36,54,0.16)"
-          : "inset 0 1px 0 rgba(255,255,255,0.9), 0 8px 30px rgba(46,73,94,0.06)",
-      }}
-    >
-      <div
-        className={`mb-5 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.15em] ${
-          dark ? "text-[#7d95a2]" : "text-[#8297a2]"
-        }`}
-      >
-        <span>Deep dive {String(index).padStart(2, "0")}</span>
-        <span>{eyebrow}</span>
-      </div>
-      {children}
-    </article>
-  );
-}
+export const DEEP_DIVE_COUNT = 5;
 
 /* -------------------------------------------------------
    1. MULTI-SELECT COMBOBOX
@@ -227,12 +189,6 @@ function useCommands(router: ReturnType<typeof useRouter>, onStatus: (message: s
       { id: "home", label: "Go to Home", hint: "Navigate", run: () => router.push("/#hero-section") },
       { id: "work", label: "Go to Work", hint: "Navigate", run: () => router.push("/#work") },
       { id: "about", label: "Go to About", hint: "Navigate", run: () => router.push("/about") },
-      {
-        id: "weather",
-        label: "Jump to Weather Organism study",
-        hint: "This page",
-        run: () => document.getElementById("weather-organism")?.scrollIntoView({ behavior: "smooth", block: "start" }),
-      },
       {
         id: "email",
         label: "Copy email address",
@@ -827,34 +783,28 @@ function VirtualTable() {
 
 export default function DeepDiveLab() {
   return (
-    <div>
-      <div className="mb-6 flex flex-col justify-between gap-3 px-2 sm:flex-row sm:items-end">
-        <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#637f91]">Deep end</p>
-          <h3 className="mt-2 text-2xl font-semibold tracking-[-0.045em] text-[#102033]">Where design meets engineering.</h3>
-        </div>
-        <p className="max-w-sm text-sm leading-relaxed text-[#657987]">
-          The components every design system eventually has to get right — full keyboard support, ARIA semantics, real data underneath.
-        </p>
-      </div>
-
+    <LabSection
+      eyebrow="Engineering"
+      title="Where design meets engineering."
+      blurb="The components every design system eventually has to get right: full keyboard support, ARIA semantics, real data underneath."
+    >
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <DeepDiveCard index={1} eyebrow="Combobox">
+        <DeepDiveCard index={1} eyebrow="Combobox" snippet="combobox">
           <MultiCombobox />
         </DeepDiveCard>
-        <DeepDiveCard index={2} eyebrow="Command Palette" dark>
+        <DeepDiveCard index={2} eyebrow="Command Palette" dark snippet="command-palette">
           <CommandPalette />
         </DeepDiveCard>
-        <DeepDiveCard index={3} eyebrow="Reorder">
+        <DeepDiveCard index={3} eyebrow="Reorder" snippet="reorder">
           <ReorderList />
         </DeepDiveCard>
-        <DeepDiveCard index={4} eyebrow="Date Range">
+        <DeepDiveCard index={4} eyebrow="Date Range" snippet="date-range">
           <RangeDatePicker />
         </DeepDiveCard>
-        <DeepDiveCard index={5} eyebrow="Virtualization" full>
+        <DeepDiveCard index={5} eyebrow="Virtualization" full snippet="virtual-table">
           <VirtualTable />
         </DeepDiveCard>
       </div>
-    </div>
+    </LabSection>
   );
 }
