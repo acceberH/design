@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "safe:dev": "bash ./scripts/safe-dev.sh"
+    "safe:dev": "bash ./scripts/safe-dev.sh",
+    "snippets": "node scripts/build-snippets.mjs",
+    "prebuild": "node scripts/build-snippets.mjs"
   },
   "dependencies": {
     "@alpacka/scroll": "^0.4.2",

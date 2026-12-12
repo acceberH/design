@@ -1,87 +1,13 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { animate, motion, useMotionValue } from "framer-motion";
-import { GALLERY_ITEMS } from "@/app/playground/motion/gallery/data";
-import { navigateWithViewTransition } from "@/lib/viewTransitionNav";
+import { LabCard as MotionCard, LabSection } from "@/components/playground/lab";
+
+export const MOTION_COUNT = 2;
 
 /* -------------------------------------------------------
-   CARD SHELL
-------------------------------------------------------- */
-
-function MotionCard({
-  index,
-  eyebrow,
-  full,
-  children,
-}: {
-  index: number;
-  eyebrow: string;
-  full?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <article
-      className={`${full ? "lg:col-span-2" : ""} rounded-[28px] border border-white/80 bg-[#f7faf9] p-6 text-[#173044]`}
-      style={{ boxShadow: "inset 0 1px 0 rgba(255,255,255,0.9), 0 8px 30px rgba(46,73,94,0.06)" }}
-    >
-      <div className="mb-5 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.15em] text-[#8297a2]">
-        <span>Motion {String(index).padStart(2, "0")}</span>
-        <span>{eyebrow}</span>
-      </div>
-      {children}
-    </article>
-  );
-}
-
-/* -------------------------------------------------------
-   1. SHARED ELEMENT TRANSITION (promo → real cross-route demo)
-
-   The actual demo lives at its own routes (/playground/motion
-   /gallery and its [slug] detail page) since a genuine
-   cross-route transition needs two real routes, not a
-   same-page toggle. This card explains the technique and
-   links out to it.
-------------------------------------------------------- */
-
-function SharedElementPromo() {
-  const router = useRouter();
-
-  return (
-    <div>
-      <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#637f91]">Shared Element Transition</p>
-      <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#657987]">
-        Real cross-route navigation with{" "}
-        <code className="rounded bg-[#e7eef0] px-1 py-0.5 text-[12px]">document.startViewTransition()</code> — a
-        square thumbnail grows into a wide hero as the route changes. No library.
-      </p>
-
-      <div className="mt-4 grid grid-cols-3 gap-2">
-        {GALLERY_ITEMS.slice(0, 3).map((item) => (
-          <div key={item.slug} style={{ background: item.gradient }} className="aspect-square rounded-xl" />
-        ))}
-      </div>
-
-      <button
-        type="button"
-        onClick={() => navigateWithViewTransition(router, "/playground/motion/gallery")}
-        className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#173044] px-4 py-2 text-xs font-semibold text-white"
-      >
-        Open the live demo ↗
-      </button>
-
-      <p className="mt-4 text-xs leading-relaxed text-[#8297a2]">
-        Only the artwork keeps a <code className="rounded bg-[#e7eef0] px-1 py-0.5 text-[11px]">view-transition-name</code>;
-        text can&apos;t morph, so titles just cross-fade. Each name is unique per item — two elements sharing one name
-        is the most common way this fails silently.
-      </p>
-    </div>
-  );
-}
-
-/* -------------------------------------------------------
-   2. FLIP (add / remove / reorder)
+   1. FLIP (add / remove / reorder)
 
    First-Last-Invert-Play via the Web Animations API. Delete
    is a genuine three-phase sequence — exit in place, THEN
@@ -268,71 +194,7 @@ function FlipListDemo() {
 }
 
 /* -------------------------------------------------------
-   3. SCROLL-DRIVEN (CSS animation-timeline)
-
-   No scroll listener, runs on the compositor thread. The
-   progress rail is a sibling of the scroller (not a
-   descendant), so it needs a *named* scroll-timeline plus
-   timeline-scope on a shared ancestor — see globals.css.
-------------------------------------------------------- */
-
-const SCROLL_STEPS = ["Signal", "Capture", "Diff", "Compose", "Verify", "Ship"];
-
-function ScrollDrivenDemo() {
-  const [supported, setSupported] = useState(true);
-
-  useEffect(() => {
-    setSupported(
-      typeof CSS !== "undefined" &&
-        CSS.supports("animation-timeline: scroll()") &&
-        CSS.supports("animation-timeline: view()")
-    );
-  }, []);
-
-  return (
-    <div>
-      <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#637f91]">Scroll-Driven</p>
-      <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#657987]">
-        Pure CSS — <code className="rounded bg-[#e7eef0] px-1 py-0.5 text-[12px]">animation-timeline: view()</code>,
-        no JS scroll handler. Scroll the strip below.
-      </p>
-
-      {!supported && (
-        <p className="mt-4 rounded-xl border border-[#e7d9b8] bg-[#fbf3e2] px-3 py-2 text-xs text-[#8a6a2f]">
-          Your browser doesn&apos;t support scroll-driven animations yet (Chrome/Edge 115+, Safari 18+) — showing the
-          end state.
-        </p>
-      )}
-
-      <div className="motion-scroll-strip-wrapper relative mt-5">
-        <div className="h-1 overflow-hidden rounded-full bg-[#e7eef0]">
-          <div
-            className="motion-scroll-progress-track h-full origin-left rounded-full bg-[#577d98]"
-            style={!supported ? { transform: "scaleX(1)" } : undefined}
-          />
-        </div>
-
-        <div className="motion-scroll-strip mt-4 flex h-[190px] gap-4 overflow-x-auto rounded-2xl border border-[#dde6e9] bg-white p-4">
-          {SCROLL_STEPS.map((step, index) => (
-            <div
-              key={step}
-              className="motion-scroll-reveal-panel flex h-full w-40 flex-none flex-col justify-between rounded-xl bg-[#f1f5f6] p-4"
-              style={!supported ? { opacity: 1, transform: "none" } : undefined}
-            >
-              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8297a2]">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span className="text-lg font-semibold text-[#173044]">{step}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* -------------------------------------------------------
-   4. PHYSICS GESTURE
+   2. PHYSICS GESTURE
 
    Velocity handoff: the spring animation that runs after
    release is seeded with the drag's release velocity, so
@@ -516,32 +378,19 @@ function PhysicsGestureDemo() {
 
 export default function MotionLab() {
   return (
-    <div>
-      <div className="mb-6 flex flex-col justify-between gap-3 px-2 sm:flex-row sm:items-end">
-        <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#637f91]">Motion</p>
-          <h3 className="mt-2 text-2xl font-semibold tracking-[-0.045em] text-[#102033]">The part most engineers do by feel.</h3>
-        </div>
-        <p className="max-w-sm text-sm leading-relaxed text-[#657987]">
-          Native browser motion primitives — view transitions, FLIP, scroll timelines, spring physics — tuned by
-          hand, not copied from a library&apos;s defaults.
-        </p>
-      </div>
-
+    <LabSection
+      eyebrow="Motion"
+      title="The part most engineers do by feel."
+      blurb="FLIP and spring physics, tuned by hand, not copied from a library's defaults."
+    >
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <MotionCard index={1} eyebrow="Shared Element">
-          <SharedElementPromo />
-        </MotionCard>
-        <MotionCard index={2} eyebrow="Scroll-Driven">
-          <ScrollDrivenDemo />
-        </MotionCard>
-        <MotionCard index={3} eyebrow="FLIP" full>
+        <MotionCard index={1} eyebrow="FLIP" full snippet="flip-list">
           <FlipListDemo />
         </MotionCard>
-        <MotionCard index={4} eyebrow="Physics Gesture" full>
+        <MotionCard index={2} eyebrow="Physics Gesture" full snippet="physics-gesture">
           <PhysicsGestureDemo />
         </MotionCard>
       </div>
-    </div>
+    </LabSection>
   );
 }

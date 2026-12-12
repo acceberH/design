@@ -20,7 +20,29 @@ const CASES = [
 export default function CaseShell({ part }: { part: "bar" | "next" }) {
   const pathname = usePathname() ?? "";
   const match = pathname.match(/^(?:\/hr)?\/work\/([^/]+)/);
-  if (!match) return null;
+  const flat = /^(?:\/hr)?\/playground\/?$/.test(pathname) ? "playground" : /^(?:\/hr)?\/work\/?$/.test(pathname) ? "work" : null;
+  if (!match && !flat) return null;
+  if (!match) {
+    if (part === "next") return null;
+    return (
+      <header className="case-bar" data-page={flat}>
+        <Link href={scopedHref(pathname, "/")} className="case-bar__name">REBECCA HUANG</Link>
+        {flat === "work" ? (
+          // The work page is the landing page's detail view as its own page, so it keeps that view's close control
+          // in the nav's place instead of the other links.
+          <nav className="case-bar__links">
+            <Link href={scopedHref(pathname, "/")} aria-label="Close and go to the home page">CLOSE ×</Link>
+          </nav>
+        ) : (
+          <nav className="case-bar__links">
+            <Link href={scopedHref(pathname, "/work")}>WORK</Link>
+            <Link href={scopedHref(pathname, "/playground")} aria-current="page">PLAYGROUND</Link>
+            <a href="mailto:qiongran.huang@gmail.com">CONTACT</a>
+          </nav>
+        )}
+      </header>
+    );
+  }
   const index = CASES.findIndex((item) => item.slug === match[1]);
   const next = index === -1 ? null : CASES[(index + 1) % CASES.length];
   const here = index === -1 ? null : CASES[index];
@@ -41,7 +63,7 @@ export default function CaseShell({ part }: { part: "bar" | "next" }) {
       <header className="case-bar" data-slug={match[1]} suppressHydrationWarning>
         <Link href={scopedHref(pathname, "/")} className="case-bar__name">REBECCA HUANG</Link>
         <nav className="case-bar__links">
-          <Link href={scopedHref(pathname, "/?open=work")}>← ALL WORK</Link>
+          <Link href={scopedHref(pathname, "/work")}>← ALL WORK</Link>
           <Link href={scopedHref(pathname, "/playground")}>PLAYGROUND</Link>
           <a href="mailto:qiongran.huang@gmail.com">CONTACT</a>
         </nav>
