@@ -44,7 +44,8 @@ type Card = {
   h: number;
   x: number; // current on-screen x of the flat card
   z: number; // depth at the card's centre, used to paint far cards first
-  tex: HTMLCanvasElement | null; // the cover, pre-scaled to the card's size
+  tex: HTMLCanvasElement | null; // the cover, pre-scaled to a little more than the card's size
+  texScale: number; // texture pixels per CSS pixel of the card
 };
 
 /**
@@ -99,7 +100,7 @@ export function StripCarousel({ items, embedded = false }: { items: StripItem[];
     if (!host || !cv || !ctx) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const cards: Card[] = loop.map(({ item, copy }) => ({ item, copy, left: 0, w: 0, h: 0, x: 0, z: 0, tex: null }));
+    const cards: Card[] = loop.map(({ item, copy }) => ({ item, copy, left: 0, w: 0, h: 0, x: 0, z: 0, tex: null, texScale: 1 }));
     const images = new Map<string, HTMLImageElement>();
     let ww = 0;
     let hh = 0;
@@ -114,21 +115,48 @@ export function StripCarousel({ items, embedded = false }: { items: StripItem[];
     let moved = 0;
     let visible: Card[] = [];
 
-    /** Scale the cover to the card's size once, so the columns are cut from an already-smooth bitmap. */
+    // Covers are huge screenshots (up to 4600px wide). The columns are then cut from the bitmap at fractional
+    // positions and scaled again, so a bitmap exactly the size of the card comes out soft. Bake it larger
+    // than the card and halve the cover down to it in steps, so the final resample has detail to keep.
+    const OVERSAMPLE = 1.6;
+    const baked = new Map<string, HTMLCanvasElement>();
     const bake = (card: Card) => {
       const img = images.get(card.item.image);
       if (!img || !img.complete || !img.naturalWidth || !card.w) return;
+      const scale = Math.min(dpr * OVERSAMPLE, img.naturalWidth / card.w);
+      const width = Math.ceil(card.w * scale);
+      const height = Math.ceil(card.h * scale);
+      const key = `${card.item.image}@${width}x${height}`;
+      const hit = baked.get(key);
+      if (hit) { card.tex = hit; card.texScale = scale; return; }
+      let src: CanvasImageSource = img;
+      let sw = img.naturalWidth;
+      let sh = img.naturalHeight;
+      // Halve until the next step would drop below the target, then do the last (< 2x) step.
+      while (sw / 2 > width) {
+        const half = document.createElement("canvas");
+        half.width = Math.ceil(sw / 2);
+        half.height = Math.ceil(sh / 2);
+        const hctx = half.getContext("2d");
+        if (!hctx) return;
+        hctx.imageSmoothingQuality = "high";
+        hctx.drawImage(src, 0, 0, half.width, half.height);
+        src = half; sw = half.width; sh = half.height;
+      }
       const tex = document.createElement("canvas");
-      tex.width = Math.ceil(card.w * dpr);
-      tex.height = Math.ceil(card.h * dpr);
+      tex.width = width;
+      tex.height = height;
       const tctx = tex.getContext("2d");
       if (!tctx) return;
       tctx.imageSmoothingQuality = "high";
-      tctx.drawImage(img, 0, 0, tex.width, tex.height);
+      tctx.drawImage(src, 0, 0, width, height);
+      baked.set(key, tex);
       card.tex = tex;
+      card.texScale = scale;
     };
 
     const layout = () => {
+      baked.clear();
       ww = host.clientWidth;
       hh = host.clientHeight;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -241,7 +269,7 @@ export function StripCarousel({ items, embedded = false }: { items: StripItem[];
           if (c.sx + c.dw < 0 || c.sx - c.dw > ww) continue;
           const top = hh / 2 - c.dh / 2 - 1;
           const height = c.dh + 2;
-          if (card.tex) ctx.drawImage(card.tex, c.xl * dpr, 0, c.cw * dpr, card.tex.height, c.sx - c.dw / 2, top, c.dw + 0.8, height);
+          if (card.tex) ctx.drawImage(card.tex, c.xl * card.texScale, 0, c.cw * card.texScale, card.tex.height, c.sx - c.dw / 2, top, c.dw + 0.8, height);
           else ctx.fillRect(c.sx - c.dw / 2, top, c.dw + 0.8, height);
         }
         ctx.restore();
